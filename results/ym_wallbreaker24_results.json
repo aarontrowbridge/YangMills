@@ -1,0 +1,679 @@
+{
+  "experiment": "YM Wall-Breaker 24: Hard-Projected 45x45 Block-Diagonal Combes-Thomas & Collapse of WB 17's 27.4x BK Tail",
+  "elapsed_s": 44.91042399406433,
+  "setup_and_equivalence_checks": {
+    "K_coeff_imag_err": 2.478074198696142e-16,
+    "holomorphic_recon_err": 9.155133597044475e-16,
+    "nonzero_kkt_hop_blocks": 20,
+    "exact_45x45_vs_83x83_equiv_err": 6.661338147750939e-16,
+    "s4_z2_within_orbit_symmetry_err": 3.552713678800501e-15,
+    "k4_sign_orbit_sup_G_at_0p90": {
+      "orbit_4_0": 1.985847103679628,
+      "orbit_3_1": 2.2583659456341127,
+      "orbit_2_2": 2.239869110265362
+    },
+    "K0_local_block_sv_min": 0.03694551935777619,
+    "K0_local_block_sv_max": 11.594345731987294,
+    "support_partition_identity_rel_err": 2.554104307840354e-16,
+    "propagator_16_4_imag_err": 1.4239276374023555e-17,
+    "propagator_16_4_lmin_proj": 1.4384471871911633,
+    "wall_M20_imag_err": 7.260280148568426e-17,
+    "wall_M20_mu_fit": 1.7626967964032716,
+    "wb17_soft_ct_K_tot_k0p10_check": 98.12875636442712,
+    "wb17_emp_K_tot_k0p10_check": 3.5822966264948084,
+    "M_soft_paley_wiener_at_0p5257": 0.9348002131809918
+  },
+  "five_tier_combes_thomas_summary": {
+    "tier1_wb17_soft_penalty_mu_L1": 0.5256974942982198,
+    "tier2_local_block_45x45_neumann_and_std": {
+      "M0_45x45_lmin": 3.0597344945031484,
+      "M0_45x45_lmax": 11.52979713658138,
+      "T_hop_45_e1_opnorm": 2.766466588490147,
+      "mu_std_45_arccosh_e1": 0.7063079745398239,
+      "neumann_sym_rho_at_mu0": 0.9721858015637805,
+      "neumann_unsym_rho_at_mu0": 0.9992845017288972,
+      "neumann_kkt_83x83_rho_at_mu0": 14.590134599553735,
+      "mu_neumann_sym_45x45_e1": 0.22682627383619547,
+      "mu_neumann_sym_45x45_l1": 0.19846034031361343,
+      "mu_neumann_unsym_45x45_e1": 0.004834517370909454,
+      "mu_neumann_unsym_45x45_l1": 0.0035198061726987363,
+      "mu_nr_spectral_45x45_e1": 1.3717761098407215,
+      "mu_nr_spectral_45x45_l1": 0.8037817797157913,
+      "lmin_re_45_at_mu_soft_0p5257": 0.842241819772512,
+      "lmin_re_45_at_mu_0p70": 0.3618368947836569,
+      "note_neumann_vs_bloch": "The single-block local-Hessian Neumann series ||M0^{-1/2} dM M0^{-1/2}|| < 1 gives rho(0)=0.9722 (barely contractive!), limiting pure single-block Neumann CT to tiny mu. By contrast, the exact hard-projected 45x45 Bloch-Combes-Thomas (holomorphic resolvent / Paley-Wiener Cauchy shift) certifies exponential decay ALL the way up to the exact complex poles mu_pole^L1 = 1.2061 and mu_pole^e1 = arccosh(3) = 1.7627!"
+    },
+    "tier3_hard_45x45_fixed_Z0_spectral_NR_L1": 0.8037817797157913,
+    "tier3_hard_45x45_fixed_Z0_spectral_NR_e1": 1.3717761098407215,
+    "tier4_hard_45x45_bloch_ct_poles": {
+      "k1_e1": {
+        "k_supp": 1,
+        "orbit_poles": [
+          {
+            "sign_rep": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu_pole": 1.7627471738933367
+          }
+        ],
+        "mu_pole": 1.7627471738933367,
+        "sv_min_at_pole": 1.2215216544194831e-11,
+        "worst_corner_over_pi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sup_G_corner_at_pole_m0p015": 40.48395344993256,
+        "sup_G_all_k_at_pole_m0p015": 40.48395344993256,
+        "interior_beats_corner": false,
+        "worst_all_k_over_pi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_sign_rep": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "k2_1100": {
+        "k_supp": 2,
+        "orbit_poles": [
+          {
+            "sign_rep": [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "mu_pole": 1.4966114230869172
+          },
+          {
+            "sign_rep": [
+              -1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            "mu_pole": 1.4966114230869172
+          }
+        ],
+        "mu_pole": 1.4966114230869172,
+        "sv_min_at_pole": 3.9107783820702555e-12,
+        "worst_corner_over_pi": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "sup_G_corner_at_pole_m0p015": 42.57675145707539,
+        "sup_G_all_k_at_pole_m0p015": 42.57675145707539,
+        "interior_beats_corner": false,
+        "worst_all_k_over_pi": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "k3_1110": {
+        "k_supp": 3,
+        "orbit_poles": [
+          {
+            "sign_rep": [
+              1.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "mu_pole": 1.3226074648821489
+          },
+          {
+            "sign_rep": [
+              -1.0,
+              1.0,
+              1.0,
+              0.0
+            ],
+            "mu_pole": 1.336358409925214
+          }
+        ],
+        "mu_pole": 1.3226074648821489,
+        "sv_min_at_pole": 1.2420667976737168e-12,
+        "worst_corner_over_pi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sup_G_corner_at_pole_m0p015": 42.90559936640495,
+        "sup_G_all_k_at_pole_m0p015": 42.90559936640495,
+        "interior_beats_corner": false,
+        "worst_all_k_over_pi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      "k4_1111": {
+        "k_supp": 4,
+        "orbit_poles": [
+          {
+            "sign_rep": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mu_pole": 1.2060808210096239
+          },
+          {
+            "sign_rep": [
+              -1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "mu_pole": 1.2060808210096239
+          },
+          {
+            "sign_rep": [
+              -1.0,
+              -1.0,
+              1.0,
+              1.0
+            ],
+            "mu_pole": 1.2060808210096239
+          }
+        ],
+        "mu_pole": 1.2060808210096239,
+        "sv_min_at_pole": 3.18896568093562e-11,
+        "worst_corner_over_pi": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "sup_G_corner_at_pole_m0p015": 66.27368148441954,
+        "sup_G_all_k_at_pole_m0p015": 66.27368148441954,
+        "interior_beats_corner": false,
+        "worst_all_k_over_pi": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "exact_e1_analytic_pole": {
+      "formula": "arccosh(3) = ln(3 + 2*sqrt(2))",
+      "mu_exact": 1.762747174039086,
+      "mu_numeric": 1.7627471738933367,
+      "abs_diff": 1.4574941253897578e-10,
+      "sv_min_at_arccosh3": 2.242809156395325e-16
+    },
+    "pole_L1_gain_over_soft_ct": 2.294248753495929,
+    "pole_e1_gain_over_soft_ct": 3.3531587902892075,
+    "tier5_adaptive_support_split_k0p10": {
+      "k1_e1": {
+        "mu_opt": 1.6569950285318962,
+        "M_opt": 5.83014533894434,
+        "tail_opt": 4.8508271558375766e-05,
+        "worst_sign_rep": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "converged": true
+      },
+      "k2_1100": {
+        "mu_opt": 1.3903410454695917,
+        "M_opt": 5.976276988506653,
+        "tail_opt": 0.015001811624716534,
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "converged": true
+      },
+      "k3_1110": {
+        "mu_opt": 1.215432587491508,
+        "M_opt": 7.713294617184211,
+        "tail_opt": 0.5153044035996839,
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "converged": true
+      },
+      "k4_1111": {
+        "mu_opt": 1.0906838869654623,
+        "M_opt": 7.281800875268332,
+        "tail_opt": 1.8786309093021152,
+        "worst_sign_rep": [
+          -1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "converged": true
+      }
+    }
+  },
+  "real_space_16_4_zero_violation_verification": {
+    "n_blocks_checked": 4096,
+    "soft_pw_mu0p5257": {
+      "violations": 0,
+      "min_bound_over_actual": 2.813497762701095
+    },
+    "hard_iso_l1_periodic": {
+      "mu": 1.0891543932201941,
+      "M": 7.171198884836028,
+      "violations": 0,
+      "min_bound_over_actual": 18.946276679947683
+    },
+    "hard_iso_l1_infvol": {
+      "mu": 1.0891543932201941,
+      "M": 7.171198884836028,
+      "violations": 0,
+      "min_bound_over_actual": 18.87275720568208
+    },
+    "hard_adaptive_support_periodic": {
+      "violations": 0,
+      "min_bound_over_actual": 8.68478342364485
+    },
+    "wall_M20_L40_check": {
+      "mu_1": 1.6569950285318962,
+      "M_1": 5.83014533894434,
+      "violations": 0,
+      "min_bound_over_actual": 9.463294374046987
+    }
+  },
+  "bk_tail_and_threshold_collapse_k0p10": {
+    "collapse_factors": {
+      "tail_soft_to_hard_iso_factor": 24.52214264833327,
+      "tail_soft_to_hard_adaptive_factor": 39.255630526601124,
+      "K_tot_soft_to_hard_iso_factor": 13.22691760218159,
+      "K_tot_soft_to_hard_adaptive_factor": 16.43287063038982,
+      "remaining_ratio_hard_iso_over_emp": 2.0709809434904063,
+      "remaining_ratio_hard_adaptive_over_emp": 1.6669451680936211,
+      "wb17_raw_plaq_spec_collapse_adaptive": 16.4203965904192,
+      "wb17_raw_plaq_prop_collapse_adaptive": 16.295569776068852,
+      "wb30_wick_pure_NG_collapse_adaptive": 16.43287063038982,
+      "wb30_wick_wb17form_collapse_adaptive": 4.907414296402122,
+      "wb30_wick_decoupled_collapse_adaptive": 7.143117697005717,
+      "wb17_original_tail_inflation_soft_over_emp": 27.39269429523589
+    },
+    "comparison": {
+      "wb17_soft_ct": {
+        "K_BK_tot": 98.12875636442712,
+        "wb17_raw_plaq_spec": 4892.80089897822,
+        "wb17_raw_plaq_prop": 3133.946730512283,
+        "wb17_raw_landau_blk_l2": 150.40293203402376,
+        "wb17_raw_landau_blk_lf_pct": 48.534156137313765,
+        "wb17_thooft_op_prop_lam_inv": 2668.4790557243805,
+        "wb30_wick_pure_NG_EabsR4": 373.4713219467789,
+        "wb30_wick_pure_NG_CS": 586.5359708317665,
+        "wb30_wick_wb17form_EabsR4": 374.7054284481283,
+        "wb30_wick_wb17form_lf_pct": 0.329353782372574,
+        "wb30_wick_wb17form_CS": 586.6586057760862,
+        "wb30_wick_decoupled_EabsR4": 373.4841021756336,
+        "wb30_wick_decoupled_lf_pct": 0.0034218936709563435,
+        "wb30_wick_decoupled_bianchi6": 373.47132687888916,
+        "wb30_factorial_safe_blk_log_a2": 7705.783359003673,
+        "wb30_factorial_safe_blk_pow_d13": 25112.170644174144
+      },
+      "hard_iso_l1_bloch_ct": {
+        "K_BK_tot": 7.418868047400718,
+        "wb17_raw_plaq_spec": 370.01167709979677,
+        "wb17_raw_plaq_prop": 237.7284231330131,
+        "wb17_raw_landau_blk_l2": 75.38260170889562,
+        "wb17_raw_landau_blk_lf_pct": 92.23671320502233,
+        "wb17_thooft_op_prop_lam_inv": 203.3189303617808,
+        "wb30_wick_pure_NG_EabsR4": 28.23570337243049,
+        "wb30_wick_pure_NG_CS": 44.344116178286754,
+        "wb30_wick_wb17form_EabsR4": 81.56953591556189,
+        "wb30_wick_wb17form_lf_pct": 65.38449918158265,
+        "wb30_wick_wb17form_CS": 87.03314684140923,
+        "wb30_wick_decoupled_EabsR4": 54.44289920820335,
+        "wb30_wick_decoupled_lf_pct": 48.13703204076242,
+        "wb30_wick_decoupled_bianchi6": 34.09675393494523,
+        "wb30_factorial_safe_blk_log_a2": 3038.9559390722507,
+        "wb30_factorial_safe_blk_pow_d13": 11968.705104824397
+      },
+      "hard_adaptive_support": {
+        "K_BK_tot": 5.9714920522136,
+        "wb17_raw_plaq_spec": 297.97093340808954,
+        "wb17_raw_plaq_prop": 192.31894150241348,
+        "wb17_raw_landau_blk_l2": 71.45857429465569,
+        "wb17_raw_landau_blk_lf_pct": 93.40814542860728,
+        "wb17_thooft_op_prop_lam_inv": 165.40590862720572,
+        "wb30_wick_pure_NG_EabsR4": 22.727089523610484,
+        "wb30_wick_pure_NG_CS": 35.69284904775354,
+        "wb30_wick_wb17form_EabsR4": 76.35496125176229,
+        "wb30_wick_wb17form_lf_pct": 70.23495375935904,
+        "wb30_wick_wb17form_CS": 80.53076454130382,
+        "wb30_wick_decoupled_EabsR4": 52.28586704264894,
+        "wb30_wick_decoupled_lf_pct": 56.53301588157217,
+        "wb30_wick_decoupled_bianchi6": 31.16224389036572,
+        "wb30_factorial_safe_blk_log_a2": 2843.9580715729903,
+        "wb30_factorial_safe_blk_pow_d13": 11145.801148588993
+      },
+      "empirical_16_4": {
+        "K_BK_tot": 3.5822966264948084,
+        "wb17_raw_plaq_spec": 179.8952564361617,
+        "wb17_raw_plaq_prop": 120.69814431237938,
+        "wb17_raw_landau_blk_l2": 62.94901201439579,
+        "wb17_raw_landau_blk_lf_pct": 95.5109780208004,
+        "wb17_thooft_op_prop_lam_inv": 107.20752129726428,
+        "wb30_wick_pure_NG_EabsR4": 13.63397546519302,
+        "wb30_wick_pure_NG_CS": 21.41213144315549,
+        "wb30_wick_wb17form_EabsR4": 65.826559506772,
+        "wb30_wick_wb17form_lf_pct": 79.28803272212572,
+        "wb30_wick_wb17form_CS": 68.13883673946579,
+        "wb30_wick_decoupled_EabsR4": 49.11962994569982,
+        "wb30_wick_decoupled_lf_pct": 72.24332618086709,
+        "wb30_wick_decoupled_bianchi6": 27.449081538652944,
+        "wb30_factorial_safe_blk_log_a2": 2446.13538018436,
+        "wb30_factorial_safe_blk_pow_d13": 9359.718310144723
+      }
+    },
+    "tail_breakdown_k0p10": {
+      "K_gluon_8_4": 3.0625064194155263,
+      "K_FP_exact": 0.5000000000000002,
+      "tail_wb17_soft_ct": 94.56624994501159,
+      "tail_hard_iso_l1": 3.856361627985192,
+      "tail_hard_adaptive_support": 2.408985632798074,
+      "tail_emp_16_4": 0.019790207079281693
+    },
+    "opt_iso_k0p10": {
+      "mu_opt": 1.0891543932201941,
+      "M_opt": 7.171198884836028,
+      "tail_opt": 3.856361627985192,
+      "worst_sign_rep": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "converged": true
+    }
+  },
+  "bk_tail_and_threshold_collapse_k0p25": {
+    "comparison": {
+      "wb17_soft_ct": {
+        "K_BK_tot": 832.9313141616337,
+        "wb17_raw_plaq_spec": 41530.81353096492,
+        "wb17_raw_plaq_prop": 26601.400673865628,
+        "wb17_raw_landau_blk_l2": 657.5946622530402,
+        "wb17_raw_landau_blk_lf_pct": 0.08515560139864697,
+        "wb17_thooft_op_prop_lam_inv": 22650.442536922645,
+        "wb30_wick_pure_NG_EabsR4": 3170.0795008096325,
+        "wb30_wick_pure_NG_CS": 4978.603572368071,
+        "wb30_wick_wb17form_EabsR4": 3170.0795297570703,
+        "wb30_wick_wb17form_lf_pct": 9.131453596997145e-07,
+        "wb30_wick_wb17form_CS": 4978.603573447138,
+        "wb30_wick_decoupled_EabsR4": 3170.079500844389,
+        "wb30_wick_decoupled_lf_pct": 1.0963033941853685e-09,
+        "wb30_wick_decoupled_bianchi6": 3170.079500809633,
+        "wb30_factorial_safe_blk_log_a2": 21530.753334584533,
+        "wb30_factorial_safe_blk_pow_d13": 41900.04523149016
+      },
+      "hard_iso_l1_bloch_ct": {
+        "K_BK_tot": 22.332117228834626,
+        "wb17_raw_plaq_spec": 1113.5031006530724,
+        "wb17_raw_plaq_prop": 713.2323751743194,
+        "wb17_raw_landau_blk_l2": 99.0391004937001,
+        "wb17_raw_landau_blk_lf_pct": 82.21301586818313,
+        "wb17_thooft_op_prop_lam_inv": 607.3149360472102,
+        "wb30_wick_pure_NG_EabsR4": 84.99450775009316,
+        "wb30_wick_pure_NG_CS": 133.4837059475028,
+        "wb30_wick_wb17form_EabsR4": 122.29563192153374,
+        "wb30_wick_wb17form_lf_pct": 30.50078206830253,
+        "wb30_wick_wb17form_CS": 150.19069604224148,
+        "wb30_wick_decoupled_EabsR4": 90.09556022978526,
+        "wb30_wick_decoupled_lf_pct": 5.661824474682236,
+        "wb30_wick_decoupled_bianchi6": 85.06914136080061,
+        "wb30_factorial_safe_blk_log_a2": 4364.059080910244,
+        "wb30_factorial_safe_blk_pow_d13": 16782.331129995055
+      },
+      "hard_adaptive_support": {
+        "K_BK_tot": 15.829933348592967,
+        "wb17_raw_plaq_spec": 789.3006298442317,
+        "wb17_raw_plaq_prop": 505.60547978158513,
+        "wb17_raw_landau_blk_l2": 90.86497538247889,
+        "wb17_raw_landau_blk_lf_pct": 86.25762868160895,
+        "wb17_thooft_op_prop_lam_inv": 430.57309459584474,
+        "wb30_wick_pure_NG_EabsR4": 60.24764149738677,
+        "wb30_wick_pure_NG_CS": 94.61880155025581,
+        "wb30_wick_wb17form_EabsR4": 105.74802962309319,
+        "wb30_wick_wb17form_lf_pct": 43.0271734498304,
+        "wb30_wick_wb17form_CS": 121.62133180248263,
+        "wb30_wick_decoupled_EabsR4": 71.43665475068707,
+        "wb30_wick_decoupled_lf_pct": 15.662846045002718,
+        "wb30_wick_decoupled_bianchi6": 60.67866367928009,
+        "wb30_factorial_safe_blk_log_a2": 3878.676897705028,
+        "wb30_factorial_safe_blk_pow_d13": 15160.91061106954
+      },
+      "empirical_16_4": {
+        "K_BK_tot": 4.894389144865638,
+        "wb17_raw_plaq_spec": 244.49958572089594,
+        "wb17_raw_plaq_prop": 159.20565229136406,
+        "wb17_raw_landau_blk_l2": 68.030420537392,
+        "wb17_raw_landau_blk_lf_pct": 94.32488787051102,
+        "wb17_thooft_op_prop_lam_inv": 138.19229741154624,
+        "wb30_wick_pure_NG_EabsR4": 18.627709672244208,
+        "wb30_wick_pure_NG_CS": 29.254781116872515,
+        "wb30_wick_wb17form_EabsR4": 72.00035360105869,
+        "wb30_wick_wb17form_lf_pct": 74.12830806990598,
+        "wb30_wick_wb17form_CS": 75.29765714579017,
+        "wb30_wick_decoupled_EabsR4": 50.8011419086436,
+        "wb30_wick_decoupled_lf_pct": 63.33210441264748,
+        "wb30_wick_decoupled_bianchi6": 29.33216048202675,
+        "wb30_factorial_safe_blk_log_a2": 2679.593219273129,
+        "wb30_factorial_safe_blk_pow_d13": 10425.699691838012
+      }
+    },
+    "tail_breakdown_k0p25": {
+      "K_gluon_8_4": 4.310261945729206,
+      "K_FP_exact": 0.5000000000000002,
+      "tail_wb17_soft_ct": 828.1210522159046,
+      "tail_hard_iso_l1": 17.52185528310542,
+      "tail_hard_adaptive_support": 11.01967140286376,
+      "tail_emp_16_4": 0.08412719913643267
+    },
+    "opt_iso_k0p25": {
+      "mu_opt": 1.0929859157455917,
+      "M_opt": 7.454126063310475,
+      "tail_opt": 17.52185528310542,
+      "worst_sign_rep": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "converged": true
+    }
+  },
+  "optimal_kappa_0p05_adaptive": {
+    "K_tot_hard_adaptive_k0p05": 4.727358662876799,
+    "thresholds": {
+      "K_BK_tot": 4.727358662876799,
+      "wb17_raw_plaq_spec": 236.22970038625084,
+      "wb17_raw_plaq_prop": 154.16202188051864,
+      "wb17_raw_landau_blk_l2": 67.44757742194615,
+      "wb17_raw_landau_blk_lf_pct": 94.47119460243728,
+      "wb17_thooft_op_prop_lam_inv": 134.09200093770212,
+      "wb30_wick_pure_NG_EabsR4": 17.992003104414994,
+      "wb30_wick_pure_NG_CS": 28.256405212178624,
+      "wb30_wick_wb17form_EabsR4": 71.2763085909907,
+      "wb30_wick_wb17form_lf_pct": 74.7573864863574,
+      "wb30_wick_wb17form_CS": 74.44316249474026,
+      "wb30_wick_decoupled_EabsR4": 50.579556963845036,
+      "wb30_wick_decoupled_lf_pct": 64.42831020193407,
+      "wb30_wick_decoupled_bianchi6": 29.07263174910634,
+      "wb30_factorial_safe_blk_log_a2": 2652.201466741345,
+      "wb30_factorial_safe_blk_pow_d13": 10303.277074766733
+    }
+  },
+  "kappa_scan_0p05_to_0p90": [
+    {
+      "kappa": 0.05,
+      "K_tot_soft": 53.699562354303424,
+      "K_tot_hard_iso": 5.611995946691051,
+      "K_tot_hard_adaptive": 4.728071471966065,
+      "K_tot_emp": 3.2742495742900504,
+      "mu_opt_iso": 1.0875085757044392,
+      "M_opt_iso": 7.055494957286236
+    },
+    {
+      "kappa": 0.1,
+      "K_tot_soft": 98.12875636442712,
+      "K_tot_hard_iso": 7.4192804527244665,
+      "K_tot_hard_adaptive": 5.972695599715847,
+      "K_tot_emp": 3.5822966264948084,
+      "mu_opt_iso": 1.0875085757044392,
+      "M_opt_iso": 7.055494957286236
+    },
+    {
+      "kappa": 0.15,
+      "K_tot_soft": 187.89930150687636,
+      "K_tot_hard_iso": 10.268537568865796,
+      "K_tot_hard_adaptive": 7.893508066741986,
+      "K_tot_emp": 3.9451854495204897,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.2,
+      "K_tot_soft": 380.8561888280578,
+      "K_tot_hard_iso": 14.848348642745938,
+      "K_tot_hard_adaptive": 10.93223032429653,
+      "K_tot_emp": 4.3764797455631195,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.25,
+      "K_tot_soft": 832.9313141616337,
+      "K_tot_hard_iso": 22.334880975741996,
+      "K_tot_hard_adaptive": 15.844478853972277,
+      "K_tot_emp": 4.894389144865638,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.3,
+      "K_tot_soft": 2034.4449258017855,
+      "K_tot_hard_iso": 34.76145617305824,
+      "K_tot_hard_adaptive": 23.936890533116426,
+      "K_tot_emp": 5.523880543669939,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.35,
+      "K_tot_soft": 5921.431685422549,
+      "K_tot_hard_iso": 55.691709029793486,
+      "K_tot_hard_adaptive": 37.515508870455534,
+      "K_tot_emp": 6.299970890401283,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.4,
+      "K_tot_soft": 23529.30049318337,
+      "K_tot_hard_iso": 91.47087884127369,
+      "K_tot_hard_adaptive": 60.7059834627874,
+      "K_tot_emp": 7.27296548532613,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.45,
+      "K_tot_soft": 181952.68946999148,
+      "K_tot_hard_iso": 153.61110348868823,
+      "K_tot_hard_adaptive": 100.69287118189524,
+      "K_tot_emp": 8.516957961788517,
+      "mu_opt_iso": 1.091080821009624,
+      "M_opt_iso": 7.311003748231761
+    },
+    {
+      "kappa": 0.5,
+      "K_tot_soft": 13737335.813739602,
+      "K_tot_hard_iso": 262.33692038734335,
+      "K_tot_hard_adaptive": 171.15394644969334,
+      "K_tot_emp": 10.143901371582501,
+      "mu_opt_iso": 1.111080821009624,
+      "M_opt_iso": 9.110922580282429
+    },
+    {
+      "kappa": 0.6,
+      "K_tot_soft": null,
+      "K_tot_hard_iso": 813.0481482079749,
+      "K_tot_hard_adaptive": 532.7155531557394,
+      "K_tot_emp": 15.343688980086421,
+      "mu_opt_iso": 1.111080821009624,
+      "M_opt_iso": 9.110922580282429
+    },
+    {
+      "kappa": 0.7,
+      "K_tot_soft": null,
+      "K_tot_hard_iso": 2801.693324215773,
+      "K_tot_hard_adaptive": 1862.823292589412,
+      "K_tot_emp": 25.987614175284385,
+      "mu_opt_iso": 1.111080821009624,
+      "M_opt_iso": 9.110922580282429
+    },
+    {
+      "kappa": 0.8,
+      "K_tot_soft": null,
+      "K_tot_hard_iso": 11079.125537254107,
+      "K_tot_hard_adaptive": 7554.114799014713,
+      "K_tot_emp": 51.07067167172828,
+      "mu_opt_iso": 1.131080821009624,
+      "M_opt_iso": 11.904793820892342
+    },
+    {
+      "kappa": 0.9,
+      "K_tot_soft": null,
+      "K_tot_hard_iso": 56808.53058294571,
+      "K_tot_hard_adaptive": 40154.42475143153,
+      "K_tot_emp": 120.15588099737275,
+      "mu_opt_iso": 1.151080821009624,
+      "M_opt_iso": 16.78340897588838
+    }
+  ],
+  "headline_summary": "Hard-projected 45x45 Bloch-Combes-Thomas (verified identical to 83x83 KKT to 6.7e-16) certifies exact axial pole mu_pole^e1 = arccosh(3) = 1.762747 (sv=2.2e-16) and exact L^1 diagonal pole mu_pole^L1 = 1.206081 (2.294x WB 17 soft-CT 0.5257). At kappa=0.10, ZERO-violation tail collapses from 94.57 (soft-CT) -> 3.856 (hard iso L^1, 24.5x) -> 2.409 (adaptive k=1..4, 39.3x)! Total K_BK collapses 98.13 -> 7.419 (iso) -> 5.971 (adaptive), leaving only 1.67x above empirical 3.582 (down from 27.39x!). WB 17 raw beta_BK collapses 4892.8 -> 298.0 (spec) / 3133.9 -> 192.3 (prop) / 150.4 -> 71.5 (retracted l^2). WB 30 Wick-contracted beta_BK collapses 374.71 -> 76.35 (WB17-form, 70.2% Peierls!) and 373.47 -> 22.73 (pure NG)!"
+}

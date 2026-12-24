@@ -1,0 +1,53 @@
+name: Verify YangMills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  hygiene-python-json:
+    name: Path Hygiene, Python Syntax (8/8), and Strict JSON (8/8)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check portable path hygiene
+        run: |
+          ! grep -rn --exclude-dir=.lake --exclude-dir=.git --exclude-dir=__pycache__ "[/]home/" .
+
+      - name: Syntax-check all 8 Python scripts
+        run: |
+          python -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').glob('*.py')); assert len(files) == 8; [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)}/8 files.')"
+
+      - name: Validate strict JSON across all 8 result files
+        run: |
+          python -c "import json, pathlib; files = sorted(pathlib.Path('results').glob('*.json')); assert len(files) == 8; [json.loads(p.read_text(encoding='utf-8'), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(f'Non-strict JSON constant {x} in {p}'))) for p in files]; print(f'Strict JSON validation passed for {len(files)}/8 files.')"
+
+  lean4-verification:
+    name: Lean 4 Machine-Checked Theorems (4/4)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build YangMills and verify axioms (0 sorry)
+        working-directory: lean
+        run: |
+          lake exe cache get || true
+          lake build
+          lake env lean Audit.lean | tee audit.log
+          ! grep -q "sorryAx" audit.log
+          ! grep -rn "\bsorry\b" --include="*.lean" --exclude-dir=.lake .

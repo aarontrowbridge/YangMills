@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "4D SU(N) Yang-Mills Mass Gap: Constructive Spectral Closures, Multi-Scale EGZ-Dobrushin Handoff, and Machine-Verified Lean 4 Core"
+message: "If you use the Lean 4 formalizations, numerical probes, or results in this repository, please cite this work."
+type: software
+authors:
+  - family-names: Trowbridge
+    given-names: Aaron
+    affiliation: "Independent Researcher, Brooklyn, NY"
+    city: Brooklyn
+    region: NY
+date-released: "2026-12-24"
+version: "1.0.0"
+repository-code: "https://github.com/aarontrowbridge/YangMills"
+license: PolyForm-Noncommercial-1.0.0
+keywords:
+  - Yang-Mills mass gap
+  - constructive quantum field theory
+  - Bakry-Emery curvature
+  - Eberle-Guillin-Zimmer reflection coupling
+  - Dobrushin uniqueness
+  - Tomboulis SO(3) x Z_2 factorization
+  - Herglotz-Stieltjes dispersion relations
+  - glueball bootstrap
+  - Lean 4

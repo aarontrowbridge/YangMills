@@ -24,7 +24,7 @@ Single-scale Bakry–Émery curvature fails in 4D $SU(N)$ as $\beta \to \infty$ 
 
 | # | Theorem (`namespace YMMassGapClosures`) | Proved Content |
 | :---: | :--- | :--- |
-| 1 | `egz_l1_dobrushin_volume_independent_contraction` | Strict concavity of $f(r) = 1 - e^{-c r}$ and volume-independent exponential contraction $D(t) \le D(0)e^{-\mathrm{Dob}_m t}$ for any finite link set $E$ (eliminates the $O(L^4)$ global-$L^2$ barrier). |
+| 1 | `egz_l1_dobrushin_volume_independent_contraction` | Strict concavity of $f(r) = 1 - e^{-c r}$ and volume-independent exponential contraction $D(t) \le D(0)e^{-\mathrm{Dob}_m t}$ for any finite link set $E$ (eliminates the $O(L^4)$ global $L^2$ barrier). |
 | 2 | `tomboulis_so3_z2_exact_factorization_and_thooft_cocycle` | Exact $J \equiv 1$ $`SU(2) = SO(3) \times \mathbb{Z}_2`$ factorization, exact 3-cube $`\mathbb{Z}_2`$-monopole gauge invariance, and co-closed 't Hooft twist 2-cocycle. |
 | 3 | `herglotz_u2_zero_dim2_sign_flip_and_conformal_window_boundary` | Exact $u=2$ operator $\frac{d}{d Q^2}(Q^2 A(Q^2))$ annihilates $c_2/Q^2$ and flips dim-4 to $+M_{12}/Q^4 > 0$; exact $N_f = 12$ fixed point $\alpha_* = 6\pi/25 < \pi/4$; exact GGK boundary $N_f^* = (123 - \sqrt{7101})/4 \in (9, 10)$. |
 | 4 | `rg_dobrushin_handoff_implies_continuum_mass_gap` | **Conditional reduction:** uniform blocked Dobrushin margin $\mathrm{Dob}_m^{(k_n)} \ge m_0 > 0$ at $2^{k_n} a_n = \Lambda_{\mathrm{YM}}^{-1}$ yields $\Delta_{\mathrm{phys}} = m_0 \Lambda_{\mathrm{YM}} > 0$; ruled out for power-law gapless correlators ($U(1)$, $N_f = 12$). |

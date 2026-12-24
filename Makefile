@@ -5,27 +5,27 @@ LAKE ?= $(shell command -v lake 2>/dev/null || echo $$HOME/.elan/bin/lake)
 
 help:
 	@echo "Available targets:"
-	@echo "  make lean    - Build and axiom-audit all 6 Lean 4 theorems (0 sorry)"
-	@echo "  make verify  - Run path hygiene, Python syntax checks, strict JSON checks, and Lean 6/6 audit"
+	@echo "  make lean    - Build and axiom-audit all 17 Lean 4 theorems (0 sorry)"
+	@echo "  make verify  - Run path hygiene, Python syntax checks, strict JSON checks, and Lean 17/17 audit"
 	@echo "  make clean   - Remove Python caches"
 
 lean:
 	@if [ ! -d lean ]; then \
 		echo "Error: lean/ directory not found."; exit 1; \
 	fi
-	cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean
+	cd lean && $(LAKE) build && $(LAKE) env lean -DwarningAsError=true Audit.lean
 
 verify:
 	@echo "==> Checking for hardcoded machine paths..."
 	@! grep -rn --exclude-dir=.lake --exclude-dir=.git --exclude-dir=__pycache__ "[/]home/" .
 	@echo "Path hygiene passed (0 hardcoded home paths)."
-	@echo "==> Checking Python syntax across numerics/ (9/9)..."
-	@$(PYTHON) -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').glob('*.py')); assert len(files) == 9, f'Expected 9 scripts, found {len(files)}'; [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)}/9 Python scripts.')"
-	@echo "==> Checking strict JSON validity across results/ (9/9)..."
-	@$(PYTHON) -c "import json, pathlib; files = sorted(pathlib.Path('results').glob('*.json')); assert len(files) == 9, f'Expected 9 JSONs, found {len(files)}'; [json.loads(p.read_text(encoding='utf-8'), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(f'Non-strict JSON constant {x} in {p}'))) for p in files]; print(f'Strict JSON check passed for {len(files)}/9 result files.')"
-	@echo "==> Checking Lean 4 proofs and axiom audit (6/6)..."
+	@echo "==> Checking Python syntax across numerics/ (14/14)..."
+	@$(PYTHON) -c "import pathlib, py_compile; files = sorted(pathlib.Path('numerics').glob('*.py')); assert len(files) == 14, f'Expected 14 scripts, found {len(files)}'; [py_compile.compile(str(p), doraise=True) for p in files]; print(f'py_compile passed for {len(files)}/14 Python scripts.')"
+	@echo "==> Checking strict JSON validity across results/ (14/14)..."
+	@$(PYTHON) -c "import json, pathlib; files = sorted(pathlib.Path('results').glob('*.json')); assert len(files) == 14, f'Expected 14 JSONs, found {len(files)}'; [json.loads(p.read_text(encoding='utf-8'), parse_constant=lambda x: (_ for _ in ()).throw(ValueError(f'Non-strict JSON constant {x} in {p}'))) for p in files]; print(f'Strict JSON check passed for {len(files)}/14 result files.')"
+	@echo "==> Checking Lean 4 proofs and axiom audit (17/17)..."
 	@! grep -rn "\bsorry\b" --include="*.lean" --exclude-dir=.lake lean/
-	@cd lean && $(LAKE) build && $(LAKE) env lean Audit.lean | tee /tmp/ym_audit.log && ! grep -q "sorryAx" /tmp/ym_audit.log && rm -f /tmp/ym_audit.log
+	@cd lean && $(LAKE) build && $(LAKE) env lean -DwarningAsError=true Audit.lean | tee /tmp/ym_audit.log && ! grep -q "sorryAx" /tmp/ym_audit.log && rm -f /tmp/ym_audit.log
 	@echo "All verification gates passed."
 
 clean:

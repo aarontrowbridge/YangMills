@@ -2,7 +2,7 @@ import YangMills
 
 /-!
 Axiom audit for `YangMills`: run `lake env lean Audit.lean`.
-Expected output for all 6 theorems: strictly standard Lean/Mathlib axioms
+Expected output for all 17 theorems: strictly standard Lean/Mathlib axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorryAx`.
 -/
 
@@ -14,3 +14,14 @@ open YMMassGapClosures
 #print axioms rg_dobrushin_handoff_implies_continuum_mass_gap
 #print axioms infinite_operator_polymer_tail_egz_dobrushin_contraction
 #print axioms tomboulis_su2_heat_kernel_convolution_ivt_and_polchinski_lsi_riccati
+#print axioms osterwalder_seiler_transfer_gap_and_tomboulis_yaffe_area_law
+#print axioms su_n_general_center_factorization_and_finite_lattice_sde_egz_bridge
+#print axioms su2_s3_ricci_curvature_mk_unconditional_flow_and_strong_coupling_gap
+#print axioms rp_checkerboard_holder_enclosure_and_interval_box_crossover_certificate
+#print axioms universal_compact_simple_ricci_egz_and_os_gns_continuum_hamiltonian_gap
+#print axioms dobrushin_shlosman_finite_block_uniqueness_zero_truncation_mass_gap
+#print axioms asymptotic_freedom_uv_nontriviality_and_infinite_volume_uv_ir_synthesis
+#print axioms maximal_tree_exact_haar_jacobian_and_4d_kotecky_preiss_cluster_mass_gap
+#print axioms balaban_multiscale_uv_inductive_contraction_and_symanzik_so4_irrelevance
+#print axioms concrete_su2_bessel_character_bound_temporal_gauge_degree_and_zero_mc_thresholds
+#print axioms balaban_single_step_curved_hessian_gap_combes_thomas_and_bch_small_field_convexity

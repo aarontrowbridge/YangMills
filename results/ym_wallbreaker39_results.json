@@ -1,0 +1,414 @@
+{
+  "experiment": "YM Wall-Breaker 39: OS-RP Heat-Kernel 2x2x2/3x3x3 + O_h Zero-MC Smash & Bianchi/Holder-Haar RP Chessboard Pinch",
+  "action_convention": {
+    "su2_heat_kernel": "K_beta(theta) = sum_{j in 0.5 Z>=0} (2j+1) exp(-2 j(j+1) / beta) chi_j(theta) = sum_{k>=1} k exp(-(k^2-1)/(2 beta)) sin(k theta)/sin(theta)",
+    "u1_heat_kernel": "K_beta^{U(1)}(theta) = sum_{n in Z} exp(-n^2 / (2 beta)) cos(n theta)",
+    "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-39)",
+    "convention_note": "Note: -2 j(j+1)/beta = -(k^2-1)/(2 beta) for k = 2j+1 (matches WB 35 & WB 36 identically)."
+  },
+  "zero_mc": true,
+  "zero_scipy": true,
+  "runtime_seconds": 84.03914332389832,
+  "part0_verification": {
+    "beta_ref": 0.57,
+    "j_max": 12,
+    "tail_0_ub": 4.80726652054043e-255,
+    "tail_1_ub": 3.249712167885107e-252,
+    "tail_2_ub": 2.196805425490431e-249,
+    "max_sum_vs_poisson_err": 1.1102230246251565e-15,
+    "n_stress_trials": 3000,
+    "thm2_violations": 0,
+    "thm2_max_ratio": 0.6436655993689445,
+    "thm3_violations": 0,
+    "thm3_max_ratio": 0.08838407818649725,
+    "thm4_violations": 0,
+    "thm4_max_ratio": 0.23793198052496456
+  },
+  "part1_bottom_up_hk_oh": {
+    "wb35_reference_HK_L3": 0.50097,
+    "wb37_reference_Wilson_222_P2": 0.4442,
+    "cert_222_P2": {
+      "block": "2x2x2",
+      "beta_certified": 0.5874,
+      "j_max": 12,
+      "n_sub": 800,
+      "alpha_unif_Oh_ub_iv": 1.0509492013263562,
+      "certified_unif_Oh_lt_1": false,
+      "periodic_certs_Oh": {
+        "Period_2": {
+          "dim": 24,
+          "column_ratio_min_ub_iv": 0.9962589107589974,
+          "column_ratio_max_ub_iv": 0.9962589107590052,
+          "rho_ub_iv": 0.9962589107590052,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.12450104224738386,
+      "u_half_HK_ub_iv": 0.07779904296210319,
+      "K0_diagnostics": {
+        "alpha_0": 0.3122723570912206,
+        "Delta_0_ub": 0.09569891753446376,
+        "eps_0_ub": 0.02154355648109003,
+        "c1_lin_ub": 0.09593876444557772,
+        "c2_quad_abs_ub": 0.03651587808199155,
+        "d_r_ub": 0.006742023240423654,
+        "hs_6r0_ub": 0.06899374284519091,
+        "dt_0_6r0_ub": 0.024888114271765363
+      },
+      "K1_diagnostics": {
+        "alpha_1": 0.1107953796481432,
+        "Delta_1_ub": 0.011013711007633613,
+        "eps_1_ub": 0.0026603628684574994
+      },
+      "tail_bounds_iv": {
+        "t0": 1.9913792536116934e-247,
+        "t1": 1.346172375441412e-244,
+        "t2": 9.100125257984367e-242
+      }
+    },
+    "cert_222_unif": {
+      "block": "2x2x2",
+      "beta_certified": 0.5844,
+      "j_max": 12,
+      "n_sub": 800,
+      "alpha_unif_Oh_ub_iv": 0.992964809564131,
+      "certified_unif_Oh_lt_1": true,
+      "periodic_certs_Oh": {
+        "Period_2": {
+          "dim": 24,
+          "column_ratio_min_ub_iv": 0.9287600150723765,
+          "column_ratio_max_ub_iv": 0.9287600150723815,
+          "rho_ub_iv": 0.9287600150723815,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.12182216661589507,
+      "u_half_HK_ub_iv": 0.0767858336952168,
+      "K0_diagnostics": {
+        "alpha_0": 0.3081717897355013,
+        "Delta_0_ub": 0.09314097573705944,
+        "eps_0_ub": 0.02099796626492211,
+        "c1_lin_ub": 0.09337441176647565,
+        "c2_quad_abs_ub": 0.03565412469779557,
+        "d_r_ub": 0.006506562287835944,
+        "hs_6r0_ub": 0.06713416369543437,
+        "dt_0_6r0_ub": 0.024090363803601578
+      },
+      "K1_diagnostics": {
+        "alpha_1": 0.10815246186814725,
+        "Delta_1_ub": 0.010492649787344462,
+        "eps_1_ub": 0.0025366598222249675
+      },
+      "tail_bounds_iv": {
+        "t0": 1.0427857396124406e-248,
+        "t1": 7.049231599779613e-246,
+        "t2": 4.765280561451241e-243
+      }
+    },
+    "cert_333_P3": {
+      "block": "3x3x3",
+      "beta_certified": 0.5884,
+      "j_max": 12,
+      "n_sub": 800,
+      "alpha_unif_Oh_ub_iv": 1.0397038507884455,
+      "certified_unif_Oh_lt_1": false,
+      "periodic_certs_Oh": {
+        "Period_3": {
+          "dim": 81,
+          "column_ratio_min_ub_iv": 0.9941336421808519,
+          "column_ratio_max_ub_iv": 0.9941336421808618,
+          "rho_ub_iv": 0.9941336421808618,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.12540553597847,
+      "u_half_HK_ub_iv": 0.07813742060141432,
+      "K0_diagnostics": {
+        "alpha_0": 0.31364216042407295,
+        "Delta_0_ub": 0.09656158765589574,
+        "eps_0_ub": 0.021727287096486376,
+        "c1_lin_ub": 0.09680359664751455,
+        "c2_quad_abs_ub": 0.03680561493245136,
+        "d_r_ub": 0.006821797671808468,
+        "hs_6r0_ub": 0.06962133813021534,
+        "dt_0_6r0_ub": 0.025158808969676084
+      },
+      "K1_diagnostics": {
+        "alpha_1": 0.11168342160967729,
+        "Delta_1_ub": 0.011191694094699252,
+        "eps_1_ub": 0.0027025808163301437
+      },
+      "tail_bounds_iv": {
+        "t0": 5.287344189149745e-247,
+        "t1": 3.574244671864987e-244,
+        "t2": 2.4161893981808397e-241
+      }
+    },
+    "cert_333_unif": {
+      "block": "3x3x3",
+      "beta_certified": 0.5865,
+      "j_max": 12,
+      "n_sub": 800,
+      "alpha_unif_Oh_ub_iv": 0.9869550534276652,
+      "certified_unif_Oh_lt_1": true,
+      "periodic_certs_Oh": {
+        "Period_3": {
+          "dim": 81,
+          "column_ratio_min_ub_iv": 0.9345922144371314,
+          "column_ratio_max_ub_iv": 0.9345922144371522,
+          "rho_ub_iv": 0.9345922144371522,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.1236919517492502,
+      "u_half_HK_ub_iv": 0.07749477555929637,
+      "K0_diagnostics": {
+        "alpha_0": 0.3110407885062284,
+        "Delta_0_ub": 0.09492680546010902,
+        "eps_0_ub": 0.021378997496255485,
+        "c1_lin_ub": 0.09516471725324215,
+        "c2_quad_abs_ub": 0.03625617693223148,
+        "d_r_ub": 0.006670778012721938,
+        "hs_6r0_ub": 0.06843222190455725,
+        "dt_0_6r0_ub": 0.024646542362266384
+      },
+      "K1_diagnostics": {
+        "alpha_1": 0.10999915765932405,
+        "Delta_1_ub": 0.010855372492481906,
+        "eps_1_ub": 0.0026227892048719475
+      },
+      "tail_bounds_iv": {
+        "t0": 8.245979977105877e-248,
+        "t1": 5.574282464523189e-245,
+        "t2": 3.768214946017851e-242
+      }
+    },
+    "beats_wb35_0p50097": true,
+    "margin_over_wb35": 0.08743000000000001,
+    "margin_222_P2_over_wb35": 0.08643,
+    "plot_curves": {
+      "beta": [
+        0.50097,
+        0.54,
+        0.565,
+        0.58,
+        0.5884,
+        0.594
+      ],
+      "rho_222_unif": [
+        0.3931351698540181,
+        0.5637819693555568,
+        0.7480812345872756,
+        0.9385226634060546,
+        1.094255439632706,
+        1.242959692810209
+      ],
+      "rho_222_P2": [
+        0.2874005961278634,
+        0.45020782361236455,
+        0.6487556086766432,
+        0.8654744625668339,
+        1.0466493209740069,
+        1.220460182215201
+      ],
+      "rho_333_unif": [
+        0.32935655223934535,
+        0.4788229216425165,
+        0.6550338868740321,
+        0.8610505197022144,
+        1.0397038507884455,
+        1.299430074896588
+      ],
+      "rho_333_P3": [
+        0.26861365668971776,
+        0.40185670773500926,
+        0.573616941698741,
+        0.7941922601425905,
+        0.9941336421808618,
+        1.2919567063986674
+      ]
+    }
+  },
+  "part2_top_down_bianchi_chessboard": {
+    "wb36_reference_24_KP20": 2.71200179932639,
+    "bianchi_3cube_and_star_verification": {
+      "n_random_3cubes": 10000,
+      "max_bianchi_quaternion_err": 2.708864996621897e-15,
+      "triangle_ineq_violations": 0,
+      "cs_6_5_violations": 0,
+      "min_empirical_sum_th2_over_th0_sq": 1.4746283194911107,
+      "exact_commuting_saturation_ratio": 1.2,
+      "n_random_4d_4cube_stars": 2000,
+      "star_9_5_violations": 0,
+      "min_empirical_star_ratio": 6.103476000236182,
+      "dual_surface_4cube_Q4_floor_ratio": 1.4
+    },
+    "Q3_bad_vs_Z1_bad_at_b_hh": {
+      "beta_eval": 2.2875589556992058,
+      "delta": 1.3111671361200266,
+      "log_Z1_bad": -3.8300563807372754,
+      "log_Z_Q3_bad": -3.9038335484606232,
+      "bianchi_gain_log": 0.07377716772334786
+    },
+    "holder_haar_torus_profiles": [
+      {
+        "L": 2,
+        "N_s": 16,
+        "n_elim_over_Ns": 2.8125,
+        "plaquettes_consumed": 96,
+        "counts_per_site": {
+          "1": 1.0625,
+          "2": 0.9375,
+          "3": 0.375,
+          "4": 0.3125,
+          "5": 0.0625,
+          "6": 0.0625
+        }
+      },
+      {
+        "L": 4,
+        "N_s": 256,
+        "n_elim_over_Ns": 2.98828125,
+        "plaquettes_consumed": 1536,
+        "counts_per_site": {
+          "1": 1.06640625,
+          "2": 1.05859375,
+          "3": 0.6796875,
+          "4": 0.14453125,
+          "5": 0.03515625,
+          "6": 0.00390625
+        }
+      },
+      {
+        "L": 6,
+        "N_s": 1296,
+        "n_elim_over_Ns": 2.997685185185185,
+        "plaquettes_consumed": 7776,
+        "counts_per_site": {
+          "1": 1.025462962962963,
+          "2": 1.060956790123457,
+          "3": 0.8070987654320988,
+          "4": 0.09027777777777778,
+          "5": 0.013117283950617283,
+          "6": 0.0007716049382716049
+        }
+      }
+    ],
+    "chessboard_thresholds_delta_1p3112": {
+      "delta_wb36": 1.3111671361200266,
+      "wb34_wb36_24_KP20": 2.7120004676282408,
+      "exact_33_haar_basis_KP20": 2.4493874885141853,
+      "exact_holder_haar_L6_KP20": 2.2875589556992058,
+      "ideal_3logM2_KP20": 2.265033067017793,
+      "exact_holder_haar_L6_KP_Z2": 1.5161008588969709,
+      "exact_holder_haar_L6_KP192": 3.791597448289394,
+      "cut_33_vs_wb36": 0.26261297911405546,
+      "cut_holder_L6_vs_wb36": 0.424441511929035
+    },
+    "delta_curve": {
+      "delta_grid": [
+        0.65,
+        0.8,
+        1.0,
+        1.15,
+        1.3111671361200266,
+        1.45,
+        1.6,
+        1.75,
+        1.88
+      ],
+      "beta_24_KP20": [
+        7.7171712070703515,
+        5.7860347494483,
+        4.177318309247493,
+        3.364778600633145,
+        2.7120004676282408,
+        2.2702640987932687,
+        1.8766669176518913,
+        1.536712374538183,
+        1.2448058407753702
+      ],
+      "beta_33_KP20": [
+        6.954351606965065,
+        5.235460467636585,
+        3.7891263291239734,
+        3.050196199119091,
+        2.4493874885141853,
+        2.036551304906606,
+        1.6604127295315265,
+        1.320344678685069,
+        0.9910099934786558
+      ],
+      "beta_holder_L6_KP20": [
+        6.475353440642357,
+        4.8680229112505895,
+        3.52246577590704,
+        2.839242263883352,
+        2.2875589556992058,
+        1.9120857961475848,
+        1.5747006215155124,
+        1.2739821661263706,
+        0.976257709786296
+      ],
+      "beta_M2_ideal_KP20": [
+        6.39124011695385,
+        4.805333893001077,
+        3.4792956218123434,
+        2.8069807611405846,
+        2.265033067017793,
+        1.89699410572648,
+        1.566840676218271,
+        1.2714083317667249,
+        0.9754717152565717
+      ]
+    }
+  },
+  "part3_u1_litmus_test": {
+    "beta_c_4d_u1_villain_ref": 0.64,
+    "beta_c_4d_u1_wilson_ref": 1.011,
+    "u1_1link_dobrushin_beta_cert": 0.21712839742920095,
+    "u1_alpha0_at_1link_cert": 0.20000000000041143,
+    "u1_u1_at_1link_cert": 0.0999800189752056,
+    "u1_generous_2x_block_beta_est": 0.31005920102900286,
+    "u1_u1_at_villain_0p640": 0.45783336177161427,
+    "u1_u1_at_wilson_1p011": 0.6098392740232758,
+    "top_down_chessboard": {
+      "su2_matched_th_1p8872": {
+        "theta_delta_rad": 1.8872172178773956,
+        "beta_chess_24_KP20": 1.9041022948920725,
+        "beta_chess_33_KP20": 1.66296721175313,
+        "beta_chess_holder_L6_KP20": 1.5081039600074289,
+        "beta_chess_M2_ideal_KP20": 1.4820027638226745,
+        "ratio_hh_over_1link": 6.945678123466905,
+        "ratio_hh_over_block_est": 4.863922615430984,
+        "closes_across_villain_0p640": false,
+        "closes_across_wilson_1p011": false
+      },
+      "u1_vortex_th_pi_half": {
+        "theta_delta_rad": 1.5707963267948966,
+        "beta_chess_24_KP20": 2.853650674968958,
+        "beta_chess_33_KP20": 2.4760458029806625,
+        "beta_chess_holder_L6_KP20": 2.2522308833897116,
+        "beta_chess_M2_ideal_KP20": 2.2142113752663137,
+        "ratio_hh_over_1link": 10.372806643700745,
+        "ratio_hh_over_block_est": 7.263873724486049,
+        "closes_across_villain_0p640": false,
+        "closes_across_wilson_1p011": false
+      }
+    },
+    "cleanly_fails_to_close": true
+  },
+  "pincer_verdict": {
+    "wb33_ratio_approx": 6.150648839499522,
+    "wb35_wb36_ratio": 5.413501405925285,
+    "wb39_beta_cert_HK_222_P2": 0.5874,
+    "wb39_beta_cert_HK_333_P3": 0.5884,
+    "wb39_beta_cert_HK_best": 0.5884,
+    "wb39_beta_chess_HK_holder_L6_KP20": 2.2875589556992058,
+    "wb39_beta_chess_HK_33_KP20": 2.4493874885141853,
+    "wb39_pincer_ratio_KP20": 3.88776165142625,
+    "wb39_pincer_ratio_KP_Z2": 2.5766499981253754,
+    "wb39_pincer_reduction_vs_wb35_36": 1.3924468347845622,
+    "honest_summary": "Both ends of the OS-RP Heat-Kernel pincer moved sharply inward with 100% rigor, zero MC, and zero scipy: bottom-up outward-rounded 3x3x3 P3 + O_h achieves beta_cert^HK = 0.5884 (+0.0874 past WB 35's 0.50097), 2x2x2 P2 + O_h achieves 0.5874 (+0.0864), 3x3x3 Unif + O_h achieves 0.5865, and 2x2x2 Unif + O_h achieves 0.5844; top-down exact Holder-Haar RP chessboard on T_6^4 slashes WB 36's 2.7120 down to 2.2876 (KP=20; 1.5161 at WB 35's K_P=6.829), compressing the pincer ratio from 5.41x down to 3.89x (KP=20) / 2.58x (K_P=6.829). The exact non-Abelian 3-cube Bianchi identity holds with 0/10,000 violations (max err 2.71e-15). Mandatory 4D U(1) Heat-Kernel/Villain litmus test cleanly FAILS to close across both beta_c^V~0.640 and beta_c^W~1.011."
+  }
+}

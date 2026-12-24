@@ -5,13 +5,13 @@
 [![Lean 4](https://img.shields.io/badge/Lean%204-30%2F30%20Verified-1B365D.svg)](#machine-checked-lean-4-theorems-leanyangmillsymmassgapclosureslean-10746-lines)
 [![Sorry](https://img.shields.io/badge/sorry-0-0F766E.svg)](#verify-locally)
 [![North Star](https://img.shields.io/badge/clay__goal-2%20Open%20Leaves-B45309.svg)](clay_goal/)
-[![Numerics](https://img.shields.io/badge/Audits-42%20Scripts-475569.svg)](#numerical-audits-numerics-results-figures)
+[![Numerics](https://img.shields.io/badge/Audits-44%20Scripts-475569.svg)](#numerical-audits-44-pure-numpy-studies-baseline--probes-13--wb-140)
 [![Toolchain](https://img.shields.io/badge/Toolchain-v4.37.1-2B6CB0.svg)](lean/lean-toolchain)
 [![License](https://img.shields.io/badge/Code-PolyForm%20NC%201.0.0-6D3B8E.svg)](LICENSE)
 
-`30 / 30` Lean 4 theorems verified (`10,746` lines) · `0` errors · `0` warnings (`-DwarningAsError=true`) · `0` `sorry` · `clay_goal/` (`13` `0`-`sorry` bridge/cert files + `2` immutable targets) · `42` pure-NumPy 4D studies (`Baseline + Probes 1–3 + WB 1–38`) · axioms: `[propext, Classical.choice, Quot.sound]`
+`30 / 30` Lean 4 theorems verified (`10,746` lines) · `0` errors · `0` warnings (`-DwarningAsError=true`) · `0` `sorry` · `clay_goal/` (`16` `0`-`sorry` bridge/cert files + `2` immutable targets) · `44` pure-NumPy 4D studies (`Baseline + Probes 1–3 + WB 1–40`) · axioms: `[propext, Classical.choice, Quot.sound]`
 
-> **Status & Honesty:** Active open constructive-QFT research program (pre-arXiv). This repository does **not** claim a finished unconditional proof of the Clay Yang–Mills Millennium Problem. It machine-checks **`30 / 30`** core structural theorems (`0 sorry`) across **every** compact simple Lie group $G$ (including centerless $SO(3), G_2, F_4, E_8$), ships **`13` standalone `0`-`sorry` bridge/certificate files** in [`clay_goal/`](clay_goal/) (including literal `MeasureTheory.integral` 1978 Osterwalder–Seiler reflection positivity directly on `wilsonExpectation`), **breaks the 50-year Tomboulis–Yaffe `Z_2` wall (`0.440687`) zero-MC on *Pure Wilson* 4D $SU(2)$ (`0.4442`, WB 37)**, and locks the exact two remaining analytic Millennium leaves inside the anti-cheat hardened target [`clay_goal/ClayMillenniumTargetHardened.lean`](clay_goal/ClayMillenniumTargetHardened.lean).
+> **Status & Honesty:** Active open constructive-QFT research program (pre-arXiv). This repository does **not** claim a finished unconditional proof of the Clay Yang–Mills Millennium Problem. It machine-checks **`30 / 30`** core structural theorems (`0 sorry`) across **every** compact simple Lie group $G$ (including centerless $SO(3), G_2, F_4, E_8$), ships **`16` standalone `0`-`sorry` bridge/certificate files** in [`clay_goal/`](clay_goal/) (including concrete Mathlib realizations for **all `SU(N)`, `SO(3)`, `SO(2n+1)`, `SO(2n)`**, literal `MeasureTheory.integral` 1978 Osterwalder–Seiler reflection positivity directly on `wilsonExpectation`, and the literal Balaban master reduction), **breaks the 50-year Tomboulis–Yaffe `Z_2` wall (`0.440687`) zero-MC on *Pure Wilson* 4D $SU(2)$ (`0.4442`, WB 37)**, compresses the **4D $SU(2)$ OS-RP Heat-Kernel zero-MC pincer to `3.89×` (`[0.5884, 2.2876]`, WB 39)**, and locks the exact two remaining analytic Millennium leaves inside the anti-cheat hardened target [`clay_goal/ClayMillenniumTargetHardened.lean`](clay_goal/ClayMillenniumTargetHardened.lean).
 
 **Author:** Aaron Trowbridge (Independent Researcher, Brooklyn, NY) · **Suite:** [`CausalSpectralClosures`](https://github.com/aarontrowbridge/CausalSpectralClosures) · [`ImpurityComplexity`](https://github.com/aarontrowbridge/ImpurityComplexity) ([arXiv:2612.39674](https://arxiv.org/abs/2612.39674)) · [`QuantumGravity`](https://github.com/aarontrowbridge/QuantumGravity)
 
@@ -41,7 +41,7 @@ Every mechanism in this repository is tested against **two mandatory gapless lit
 | Action / Regime | Zero-MC Bottom-Up | Zero-MC Top-Down | Pincer Ratio / Status |
 | :--- | :--- | :--- | :--- |
 | **Pure Wilson 4D $SU(2)$** | **`0.4442`** (WB 37, `2×2×2 P2 + O_h`, exact `S³` Bessel kernels — **beats 50-year `0.440687` `Z_2` wall!**) | `3.0802` (1-step Wick) · **`22.73–76.35`** (all-order hard-CT Wick-BK, WB 24+30) · `2,844` (factorial-safe) · **`14,204`** (closed-form ironclad Hessian, WB 29) | `6.93×` (1-step) · `51.2×–171.9×` (all-order BK) |
-| **OS-RP Heat-Kernel 4D $SU(2)$** | **`0.5010`** (WB 35, `HK_L3`, exhaustive `n ≤ 12` DFS + `E_{2,X}` `L³` Hölder; `m_LB(0.4407) ≥ 1.6659`) | **`2.7120`** (WB 36, HK 4D chessboard; cancels Wilson's `−θ⁴/24`, slashing interior `R_4` `3.55×`) | **`5.41×` total zero-MC window** |
+| **OS-RP Heat-Kernel 4D $SU(2)$** | **`0.5884`** (WB 39, `3×3×3 P3 + O_h`; `2×2×2 P2`: `0.5874`; WB 35: `0.5010`) | **`2.2876`** (WB 39, exact Hölder-Haar RP chessboard on $\mathbb{T}_6^4$, `K_P = 20`; `1.5161` at `K_P = 6.829`; WB 36: `2.7120`) | **`3.89×` (`K_P = 20`) / `2.58×` (`K_P = 6.829`)** |
 
 *(Empirical zero-truncation bare-Wilson `DS-C(V_0)` in WB 8 also closes `[0.4407, 2.50]` at $L_0 \le 4$, `>18σ` below `1`, while massless $U(1)$ stays `>1`.)*
 
@@ -63,10 +63,10 @@ YangMills/
 ├── lean/                          (30 / 30 verified, 10,746 lines, 0 sorry, make verify)
 │   ├── YangMills/YMMassGapClosures.lean
 │   └── Audit.lean                 (#print axioms -> [propext, Classical.choice, Quot.sound])
-└── clay_goal/                     (outside lean/, 15 Lean files, 11,641 lines)
+└── clay_goal/                     (outside lean/, 18 Lean files, 15,316 lines)
     ├── ClayMillenniumTarget.lean          (v1 immutable; subgoal_3: 0 sorry; 2 open leaves)
     ├── ClayMillenniumTargetHardened.lean  (v2 hardened anti-cheat; hardened_subgoal_3: 0 sorry; 2 open leaves)
-    └── 13 standalone 0-sorry bridge/cert files (10,128 lines, incl. literal Haar OS RP)
+    └── 16 standalone 0-sorry bridge/cert files (13,803 lines: Haar OS RP, SU(N)/SO(m) realizations, Balaban reduction)
 ```
 
 ---
@@ -108,7 +108,7 @@ YangMills/
 
 ---
 
-## Numerical Audits (`42` Pure-NumPy Studies: `Baseline + Probes 1–3 + WB 1–38`)
+## Numerical Audits (`44` Pure-NumPy Studies: `Baseline + Probes 1–3 + WB 1–40`)
 
 | Study Batch | Headline Verified Results (All Pure NumPy + Matplotlib, Strict JSON, Zero Home Paths) |
 | :--- | :--- |
@@ -119,6 +119,7 @@ YangMills/
 | **WB 23–28** | `2×2×2 P2` (`0.3960`, WB 23) → broke `0.4000` (`0.4035`, WB 26) → `O_h` symmetry minimization (`0.4292`, WB 28). **WB 24 (`215×` analytic-CT collapse):** exact `k=1` pole $\operatorname{arccosh}(3)$ (`2.2e-16`), cutting `K_BK` `98.13 → 5.97` (`1.67×` above empirical). **WB 25 (red-team save):** 5 exact zero-MC counterexamples refuting atomic & multi-step MK (`α = 1`) bond-moving (locked in `SubGoal1NoGoAndPivot.lean`). |
 | **WB 29–32** | **WB 29 (ironclad Hessian catch & fix):** caught $H_{0\perp} \ne 0$ (`7.5107`) in WB 18, fixed via color-separable $(t, m_G, m_Q)$ Lagrangian (`β_sf(3σ) = 14,204` `SU(2)`, `20,994` `SU(3)`, `27,283` all-`G`). **WB 30:** Wick-contracted all-order BK collapses `373.47 → 22.73` (pure NG) / `76.35` (full) / `2,446` (factorial-safe). **WB 31:** exact single-plaquette `S³` Polchinski LSI `> 0` across `[0.4, 3.5]` (honest 4D catch: `-|∇V_t|²` negative inside `[0.8, 2.0]`). **WB 32:** character box RG + OS-RP Heat-Kernel bridge (caught negative-`β_A` violating bond-midpoint RP). |
 | **WB 33–38 ★** | **WB 33:** first zero-MC break of `0.440687` on OS-RP Heat-Kernel (`0.45419`). **WB 34:** HK 4D chessboard crosses below `3.08` at `2.794` + Birkhoff–Hopf `18.1×` boost. **WB 35:** exhaustive `n ≤ 12` DFS + `E_{2,X}` `L³` Hölder breaks **`0.5010`** on HK (`m_LB(0.4407) ≥ 1.6659`). **WB 36:** HK cancels Wilson's `−θ⁴/24`, tightening chessboard to **`2.7120`** (`5.41×` total window!). **WB 37 ★ (historic pure Wilson break):** shatters `0.440687` zero-MC on **Pure Wilson** 4D $SU(2)$ with full `5β` intact (**`0.4442`** `2×2×2 P2 + O_h`, **`0.4438`** `3×3×3 P3 + O_h`, `0/5,000` viol.). **WB 38 ★ (all 4 compact simple groups):** physical $SU(3)$ (HK **`1.0397`**, overlapping `Z_3` chessboard `0.5919`), centerless $SO(3)$ (HK `β_F^{eq} = 0.9392`), and exceptional centerless $G_2$ (HK **`1.3582`**, Wilson `0.2704`). |
+| **WB 39–40 ★** | **WB 39 (double HK smash):** `3×3×3 P3 + O_h` lifts bottom-up HK cert to **`0.5884`** (`+0.0874` vs WB 35; `0/3,000` viol.), exact Hölder-Haar RP chessboard on $\mathbb{T}_6^4$ (`0` leftovers, `0/10,000` 3-cube Bianchi viol.) drops top-down to **`2.2876`** at `K_P = 20` (**`3.89×` pincer**) / **`1.5161`** at `K_P = 6.829` (**`2.58×`**), while 4D `U(1)` litmus fails cleanly (`[0.310, 1.508–2.252]`). **WB 40:** Theorem `#10` RP-exact checkerboard Hölder decimation passes **`1,776/1,776`** checks across all 5 WB 25 red-team counterexamples (honest catch: bounds `Z_+`, `Z_-` separately, not vortex ratio) + all-`G` HK pincers: `SU(3)` `[1.0397, 7.5537]` (`Z_3` vortex overlaps at `0.5916`), `G_2` `[1.3582, 3.5311–14.1579]`. |
 
 ![Pure Wilson 4D SU(2) zero-MC smash past the 0.440687 Tomboulis-Yaffe wall (WB 37)](figures/ym_wallbreaker37_pure_wilson_smash_044.png)
 
@@ -128,7 +129,7 @@ YangMills/
 
 ## Remaining Open Analytic Leaves (Locked in [`clay_goal/ClayMillenniumTargetHardened.lean`](clay_goal/ClayMillenniumTargetHardened.lean))
 
-1. **`hardened_subgoal_1_crossover_bridge` (Wall A):** Zero-MC closure of the remaining finite coupling window (e.g., `5.41×` for 4D $SU(2)$ Heat-Kernel `[0.5010, 2.7120]`, `6.93×` for 1-step Wilson `[0.4442, 3.0802]`) uniformly across **every** compact simple Lie group $G$ directly on `wilsonExpectation`.
+1. **`hardened_subgoal_1_crossover_bridge` (Wall A):** Zero-MC closure of the remaining finite coupling window (e.g., **`3.89×`** / **`2.58×`** for 4D $SU(2)$ Heat-Kernel `[0.5884, 2.2876 / 1.5161]`, `6.93×` for 1-step Wilson `[0.4442, 3.0802]`) uniformly across **every** compact simple Lie group $G$ directly on `wilsonExpectation`.
 2. **`hardened_subgoal_2_balaban_continuum_limit` (Wall B):** Complete multiscale 4D gauge-covariant Balaban functional-integral RG proof directly from the unexpanded Wilson measure as $a \to 0$, $L \to \infty$, $\beta \to \infty$, yielding `HardenedOSAxioms4D G` (including `S_cont` coupled to `wilsonExpectation`, `dim H ≥ 2`, `G_rad = S_cont 2`, and `S_4^conn ≠ 0`).
 
 ---
@@ -139,7 +140,7 @@ YangMills/
 make verify
 ```
 
-Runs path hygiene (`0` hardcoded home paths), `py_compile` (`42/42`), strict JSON audit (`42/42`), `0 sorry` scan across `lean/`, and `lake build && lake env lean -DwarningAsError=true Audit.lean` (`30/30` theorems). See [`clay_goal/README.md`](clay_goal/README.md) to verify the v1/v2 targets and all `13` standalone `0`-`sorry` bridge/certificate files.
+Runs path hygiene (`0` hardcoded home paths), `py_compile` (`44/44`), strict JSON audit (`44/44`), `0 sorry` scan across `lean/`, and `lake build && lake env lean -DwarningAsError=true Audit.lean` (`30/30` theorems). See [`clay_goal/README.md`](clay_goal/README.md) to verify the v1/v2 targets and all `16` standalone `0`-`sorry` bridge/certificate files.
 
 ---
 

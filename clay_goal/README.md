@@ -1,6 +1,6 @@
 # Clay Millennium 4D Yang–Mills North Star (`clay_goal/`)
 
-This directory houses the **immutable, unconditional Clay Millennium target** suite (`15` Lean 4 files, `11,641` lines total) for 4D Yang–Mills existence and mass gap across every compact simple Lie group `G : CompactSimpleGroup` (`SU(N)`, `SO(2n+1)`, `Sp(n)`, `SO(2n)`, `SO(3)`, `G₂`, `F₄`, `E₆`, `E₇`, `E₈`):
+This directory houses the **immutable, unconditional Clay Millennium target** suite (`18` Lean 4 files, `15,316` lines total) for 4D Yang–Mills existence and mass gap across every compact simple Lie group `G : CompactSimpleGroup` (`SU(N)`, `SO(2n+1)`, `Sp(n)`, `SO(2n)`, `SO(3)`, `G₂`, `F₄`, `E₆`, `E₇`, `E₈`):
 
 - **v1 Immutable Target:** [`ClayMillenniumTarget.lean`](ClayMillenniumTarget.lean) (`1,003` lines)
 - **v2 Hardened Anti-Cheat Target:** [`ClayMillenniumTargetHardened.lean`](ClayMillenniumTargetHardened.lean) (`510` lines)
@@ -36,7 +36,7 @@ theorem hardened_clay_yang_mills_existence_and_mass_gap
 
 ---
 
-## 13 Standalone `0`-`sorry` Bridge & Certificate Files (`10,128` lines)
+## 16 Standalone `0`-`sorry` Bridge & Certificate Files (`13,803` lines)
 
 Every file below compiles cleanly under `-DwarningAsError=true` with **`0` errors, `0` warnings, `0` `sorry`**, and strictly `[propext, Classical.choice, Quot.sound]`.
 
@@ -48,6 +48,8 @@ Every file below compiles cleanly under `-DwarningAsError=true` with **`0` error
 | [`SubGoal1WB26AndPolchinski.lean`](SubGoal1WB26AndPolchinski.lean) | `967` | WB 26 (`0.4035`) tilted covariance theorems + `S³` Polchinski LSI (`Ric = +2`) |
 | [`SubGoal1WB33HeatKernelBreak.lean`](SubGoal1WB33HeatKernelBreak.lean) | `398` | WB 33 zero-MC OS-RP Heat-Kernel break of `0.440687` (`0.45419`) |
 | [`SubGoal1WB37PureWilsonBreak.lean`](SubGoal1WB37PureWilsonBreak.lean) | `300` | **WB 37 pure Wilson break (`0.4442 > 0.440687`)** + WB 38 4-group ledger (`SU(2), SU(3), SO(3), G₂`) |
+| [`SubGoal1FaithfulSUNAndLiteralDobrushin.lean`](SubGoal1FaithfulSUNAndLiteralDobrushin.lean) | `1,671` | Concrete `FaithfulCompactSimpleLieRealization (.SU N hN)` for **all `N ≥ 2`** (unit-quaternion `S³` `SU(2)` + general `Matrix.specialUnitaryGroup` w/ inductive `ConnectedSpace` & `2N²`-channel Gram) + literal Dobrushin Neumann series → `HardenedCrossoverBridgeData` |
+| [`SubGoal1FaithfulClassicalGroups.lean`](SubGoal1FaithfulClassicalGroups.lean) | `1,139` | Concrete `FaithfulCompactSimpleLieRealization` for **centerless `.SO3` (`Z(SO(3)) = {1}`), all `.SO_odd n`, and all `.SO_even n`** (inductive `ConnectedSpace` via `SO(2)` Givens rotations, `m²`-channel Gram) + literal Dobrushin specializations |
 | [`SubGoal2Bridge.lean`](SubGoal2Bridge.lean) | `757` | Sub-Goal 2 structural bridge into multiscale Balaban UV continuum extraction |
 | [`SubGoal2CurvedHessian.lean`](SubGoal2CurvedHessian.lean) | `1,449` | Closed-form curved Block-Landau Hessian & analytic convexity radii across all `G` |
 | [`SubGoal2WB29IroncladHessian.lean`](SubGoal2WB29IroncladHessian.lean) | `337` | WB 29 ironclad color-separable `(t, m_G, m_Q)` Hessian (`β_sf = 14,204` `SU(2)`, `27,283` all-`G`) |
@@ -55,6 +57,7 @@ Every file below compiles cleanly under `-DwarningAsError=true` with **`0` error
 | [`SubGoal2LiteralHaarOSRP.lean`](SubGoal2LiteralHaarOSRP.lean) | `2,218` | **Literal `MeasureTheory.integral` 1978 Osterwalder–Seiler RP** directly on `wilsonExpectation` (`∀ m ≥ 1, β ≥ 0`) + `2N²`-channel `Matrix.unitaryGroup` trace positivity |
 | [`SubGoal2LiteralTreeGaugeAndStrongCoupling.lean`](SubGoal2LiteralTreeGaugeAndStrongCoupling.lean) | `756` | Literal 4D torus translation, local gauge invariance, leaf-link Haar Jacobian `≡ 1`, Boltzmann Cauchy–Schwarz |
 | [`SubGoal2LiteralBlockSpinAndContinuumBridge.lean`](SubGoal2LiteralBlockSpinAndContinuumBridge.lean) | `572` | Literal `k`-scale gauge-covariant Balaban RG tower `Config4D (2^k * L) → Config4D L` & `a_k → 0` |
+| [`SubGoal2LiteralBalabanMasterReduction.lean`](SubGoal2LiteralBalabanMasterReduction.lean) | `865` | **Master reduction** (`11` theorems): `MinimalBalabanContinuumInput G → Nonempty (HardenedClayYangMillsSolution G)` directly from literal `wilsonExpectation` (`Cauchy`, `E0'`, `SO(4)`, 1-loop AF, `S_4^conn ≠ 0`, `θConfig` invariance, variance-to-orthogonality) |
 
 ---
 

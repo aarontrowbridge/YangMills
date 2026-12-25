@@ -1,0 +1,446 @@
+{
+  "experiment": "YM Wall-Breaker 41: True 4D [0,2]^4 (Q_4) + Full B_4 (384) OS-RP Heat-Kernel & Rigorous Bianchi Closed-Dual-Surface Audit",
+  "action_convention": {
+    "su2_heat_kernel": "K_beta(theta) = sum_{j in 0.5 Z>=0} (2j+1) exp(-2 j(j+1)/beta) chi_j(theta)",
+    "u1_heat_kernel": "K_beta^{U(1)}(theta) = sum_{n in Z} exp(-n^2/(2 beta)) cos(n theta)",
+    "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-41)"
+  },
+  "zero_mc": true,
+  "zero_scipy": true,
+  "runtime_seconds": 74.85619735717773,
+  "part0_verification": {
+    "beta_ref": 0.52,
+    "j_max": 12,
+    "tail_0_ub": 9.039081596320323e-280,
+    "tail_1_ub": 6.110419159112117e-277,
+    "tail_2_ub": 4.130643351559977e-274,
+    "max_sum_vs_poisson_err": 1.3322676295501878e-15,
+    "n_stress_trials": 3000,
+    "thm2_violations": 0,
+    "thm2_max_ratio": 0.6641328110294409,
+    "thm3_violations": 0,
+    "thm3_max_ratio": 0.08966126007162876,
+    "thm4_violations": 0,
+    "thm4_max_ratio": 0.2745124666135384
+  },
+  "part1_4d_q4_b4_bottom_up": {
+    "geometry_Q4_1111": {
+      "L": 1,
+      "block": "[0,1]^4",
+      "n_links": 32,
+      "n_plaquettes": 24,
+      "b4_group_order": 384,
+      "n_b4_orbits": 1,
+      "orbits": [
+        {
+          "size": 32,
+          "d_int": 3,
+          "d_ext_plaq": 3,
+          "d_ext_dyn_links": 9
+        }
+      ],
+      "avg_d_int": 3.0,
+      "avg_d_ext_plaq": 3.0,
+      "avg_d_ext_dyn_links": 9.0,
+      "has_P2_64_cover": false
+    },
+    "geometry_2222": {
+      "L": 2,
+      "block": "[0,2]^4",
+      "n_links": 216,
+      "n_plaquettes": 216,
+      "b4_group_order": 384,
+      "n_b4_orbits": 4,
+      "orbits": [
+        {
+          "size": 8,
+          "d_int": 6,
+          "d_ext_plaq": 0,
+          "d_ext_dyn_links": 0
+        },
+        {
+          "size": 48,
+          "d_int": 5,
+          "d_ext_plaq": 1,
+          "d_ext_dyn_links": 3
+        },
+        {
+          "size": 64,
+          "d_int": 3,
+          "d_ext_plaq": 3,
+          "d_ext_dyn_links": 9
+        },
+        {
+          "size": 96,
+          "d_int": 4,
+          "d_ext_plaq": 2,
+          "d_ext_dyn_links": 6
+        }
+      ],
+      "avg_d_int": 4.0,
+      "avg_d_ext_plaq": 2.0,
+      "avg_d_ext_dyn_links": 6.0,
+      "has_P2_64_cover": true
+    },
+    "wb35_reference_HK_L3": 0.50097,
+    "wb39_reference_333_P3_Oh": 0.5884,
+    "wb39_reference_333_P3_Oh_ideal_Delta0_eps0": 0.6847,
+    "cert_Q4_1111_unif_B4": {
+      "block": "[0,1]^4",
+      "mode": "certified_outward_rounded_iv",
+      "beta": 0.5461,
+      "j_max": 12,
+      "n_sub": 600,
+      "alpha_unif_B4_ub_iv": 0.9986835098238828,
+      "certified_unif_B4_lt_1": true,
+      "periodic_certs_B4": {},
+      "x_HK_ub_iv": 0.09196626081920488,
+      "u_half_HK_ub_iv": 0.06413598529333576,
+      "K0_diagnostics": {
+        "alpha_0": 0.25695119671158295,
+        "Delta_0_ub": 0.06449523995679131,
+        "eps_0_ub": 0.01484965072749049,
+        "hs_6r0_ub": 0.04659383946636221,
+        "dt_0_6r0_ub": 0.015756118831039945
+      },
+      "tail_bounds_iv": {
+        "t0": 2.678213357717589e-266,
+        "t1": 1.8104722298169687e-263,
+        "t2": 1.2238792273563257e-260
+      }
+    },
+    "cert_2222_unif_B4": {
+      "block": "[0,2]^4",
+      "mode": "certified_outward_rounded_iv",
+      "beta": 0.546,
+      "j_max": 12,
+      "n_sub": 600,
+      "alpha_unif_B4_ub_iv": 0.9780530144126397,
+      "certified_unif_B4_lt_1": true,
+      "periodic_certs_B4": {
+        "Period_2": {
+          "dim": 64,
+          "column_ratio_min_ub_iv": 0.9269921960528651,
+          "column_ratio_max_ub_iv": 0.9269921960528683,
+          "rho_ub_iv": 0.9269921960528683,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.09189679553994907,
+      "u_half_HK_ub_iv": 0.06410372866460039,
+      "K0_diagnostics": {
+        "alpha_0": 0.2568213516044183,
+        "Delta_0_ub": 0.06442885160128371,
+        "eps_0_ub": 0.01483503909884243,
+        "hs_6r0_ub": 0.04654592180963636,
+        "dt_0_6r0_ub": 0.015737471088020066
+      },
+      "tail_bounds_iv": {
+        "t0": 2.39159302267953e-266,
+        "t1": 1.616716883331254e-263,
+        "t2": 1.0929006131319765e-260
+      }
+    },
+    "cert_2222_P2_B4": {
+      "block": "[0,2]^4",
+      "mode": "certified_outward_rounded_iv",
+      "beta": 0.5475,
+      "j_max": 12,
+      "n_sub": 600,
+      "alpha_unif_B4_ub_iv": 1.016507269845367,
+      "certified_unif_B4_lt_1": false,
+      "periodic_certs_B4": {
+        "Period_2": {
+          "dim": 64,
+          "column_ratio_min_ub_iv": 0.9743324434847397,
+          "column_ratio_max_ub_iv": 0.9743324434847472,
+          "rho_ub_iv": 0.9743324434847472,
+          "certified_lt_1": true
+        }
+      },
+      "x_HK_ub_iv": 0.09294346358815465,
+      "u_half_HK_ub_iv": 0.064588039822745,
+      "K0_diagnostics": {
+        "alpha_0": 0.25877100801866043,
+        "Delta_0_ub": 0.06542946562108438,
+        "eps_0_ub": 0.01505516006267891,
+        "hs_6r0_ub": 0.04726823598465592,
+        "dt_0_6r0_ub": 0.01601906251047617
+      },
+      "tail_bounds_iv": {
+        "t0": 1.3006791551428166e-265,
+        "t1": 8.792591088764834e-263,
+        "t2": 5.943791576005295e-260
+      }
+    },
+    "beats_wb35_0p50097": true,
+    "beats_wb39_0p5884": false,
+    "delta_vs_wb39": -0.04090000000000005,
+    "ideal_ceilings_Delta0_eps0": {
+      "4D_Q4_1111_unif_B4": 0.6069,
+      "4D_2222_unif_B4": 0.608,
+      "4D_2222_P2_B4": 0.61,
+      "WB39_333_P3_Oh_temp_gauge": 0.6847,
+      "single_link_unfixed_4d_18x": 0.5187,
+      "single_link_temp_gauge_14x": 0.5678
+    },
+    "structural_diagnosis": "Unfixed 4D [0,2]^4 with full B_4 (384) symmetry starts from 18 dynamical external links per link (3 links per external plaquette, zero gauge fixing!) vs OS-RP temporal gauge's 14 (1 link per temporal plaquette). Marginal elimination with B_4 + P_2 lifts unfixed 4D cleanly past both the 1-link unfixed ceiling (0.5187) and WB 35 (0.50097), but honestly stays below WB 39's temporal-gauge 3x3x3 P3 + O_h (0.5884) even at Delta_eff=0, eps_r=0.",
+    "plot_curves": {
+      "beta": [
+        0.46,
+        0.5,
+        0.53,
+        0.5475,
+        0.555
+      ],
+      "rho_Q4_1111_unif": [
+        0.42699140322267426,
+        0.6197499723374644,
+        0.837389414687882,
+        1.0248923245475259,
+        1.1344849709374831
+      ],
+      "rho_2222_unif": [
+        0.29825130642412434,
+        0.4627581787476531,
+        0.7106837372204743,
+        1.016507269845367,
+        1.3150004571118614
+      ],
+      "rho_2222_P2": [
+        0.18678206844721865,
+        0.3373669924853907,
+        0.6089293798742129,
+        0.9743324434847472,
+        1.3433865490901769
+      ],
+      "rho_2222_P2_ideal": [
+        0.14575820268976158,
+        0.22228323146296622,
+        0.31036971069027663,
+        0.38325037226987413,
+        0.42069489529401494
+      ]
+    }
+  },
+  "part2_bianchi_dual_surface_audit": {
+    "holder_haar_T6_4": {
+      "L": 6,
+      "N_s": 1296,
+      "n_elim_over_Ns": 2.997685185185185,
+      "plaquettes_consumed": 7776,
+      "counts_per_site": {
+        "1": 1.025462962962963,
+        "2": 1.060956790123457,
+        "3": 0.8070987654320988,
+        "4": 0.09027777777777778,
+        "5": 0.013117283950617283,
+        "6": 0.0007716049382716049
+      }
+    },
+    "dual_surface_topology_and_bianchi": {
+      "n_random_3cubes": 10000,
+      "max_bianchi_quaternion_err": 2.512996492443949e-15,
+      "triangle_ineq_violations": 0,
+      "cs_6_5_violations": 0,
+      "min_empirical_sum_th2_over_th0_sq": 1.4613923228072445,
+      "exact_commuting_saturation_ratio": 1.2,
+      "n_random_4d_4cube_stars": 2000,
+      "star_9_5_violations": 0,
+      "min_dual_surface_plaquettes_around_link": 6,
+      "n_3cubes_touching_min_dual_surface": 12,
+      "counterexample_m_cstar_1": {
+        "bad_angle_rad": 1.8872172178773956,
+        "five_good_angles_rad": 0.3774434435754791,
+        "bianchi_err": 1.6653345369377348e-16,
+        "conclusion": "Single-threshold SU(2) Gamma_bad admits dual-edge degree m_{c*}=1, so K_4D^{Z_2}=6.8289 is NOT rigorously admissible for Gamma_bad."
+      },
+      "counterexample_m_cstar_3": {
+        "three_vortex_angles_rad": 2.0943951023931953,
+        "trace_U_p": -1.0,
+        "bianchi_err": 6.497413668604471e-16,
+        "conclusion": "Even center-vortex Tr(U_p)<0 plaquettes in SU(2) satisfy (-1/2 + i*sqrt(3)/2)^3 = +I, admitting odd dual-edge degree m_{c*}=3 (so K_4D^{gen}=14.9359 applies, NOT K_4D^{Z_2}=6.8289!)."
+      },
+      "Q4_8_cube_bianchi_check": "Each plaquette of a 4-cube Q_4 (24 plaqs) lies in 2 of its 8 boundary 3-cubes, so summing 3-cube floors gives sum_{p in Q_4} theta_p^2 >= (24/5)*delta^2 = 0.2*delta^2 per plaquette (5x weaker than plaquette RP chessboard!)."
+    },
+    "rigor_ladder_at_delta_1p3112": {
+      "delta": 1.3111671361200266,
+      "theta_delta_rad": 1.8872172178773956,
+      "rigorous_K_Klarner_50p28": 2.9143140673637387,
+      "rigorous_KP20_WB34_36": 2.2875617146492004,
+      "rigorous_KP20_24_baseline": 2.712006843090058,
+      "rigorous_if_m_ge_2_K4D_gen_14p94": 2.0833114266395567,
+      "heuristic_1cube_site_Bianchi_K4D_gen": 2.077005994319915,
+      "heuristic_NOT_rig_SU2_K4D_Z2_6p83": 1.5161035001277923
+    },
+    "rigor_ladder_at_hk_infl_beta1p0_d1p487": {
+      "delta": 1.487220913753878,
+      "theta_delta_rad": 2.079700885451458,
+      "rigorous_K_Klarner_50p28": 2.336671698093414,
+      "rigorous_KP20_WB34_36": 1.8228980243206023,
+      "rigorous_KP20_24_baseline": 2.165777337551117,
+      "rigorous_if_m_ge_2_K4D_gen_14p94": 1.6558612167835234,
+      "heuristic_1cube_site_Bianchi_K4D_gen": 1.6531942665576933,
+      "heuristic_NOT_rig_SU2_K4D_Z2_6p83": 1.192764359712601
+    },
+    "rigor_ladder_at_hk_infl_beta1p5_d1p650": {
+      "delta": 1.6501208994530197,
+      "theta_delta_rad": 2.27853986634687,
+      "rigorous_K_Klarner_50p28": 1.8991823256015774,
+      "rigorous_KP20_WB34_36": 1.472365516424179,
+      "rigorous_KP20_24_baseline": 1.75883406996727,
+      "rigorous_if_m_ge_2_K4D_gen_14p94": 1.333045941591263,
+      "heuristic_1cube_site_Bianchi_K4D_gen": 1.3321506083011627,
+      "heuristic_NOT_rig_SU2_K4D_Z2_6p83": 0.9387944996356964
+    },
+    "rigor_ladder_at_hk_infl_beta2p0_d1p738": {
+      "delta": 1.7377361109447025,
+      "theta_delta_rad": 2.4005070449699755,
+      "rigorous_K_Klarner_50p28": 1.6859310805797576,
+      "rigorous_KP20_WB34_36": 1.2984708368778226,
+      "rigorous_KP20_24_baseline": 1.5634037673473355,
+      "rigorous_if_m_ge_2_K4D_gen_14p94": 1.1703334033489226,
+      "heuristic_1cube_site_Bianchi_K4D_gen": 1.169923835992813,
+      "heuristic_NOT_rig_SU2_K4D_Z2_6p83": 0.794941109418869
+    },
+    "delta_scan": {
+      "delta_grid": [
+        0.85,
+        1.0,
+        1.15,
+        1.3111671361200266,
+        1.487,
+        1.65,
+        1.738,
+        1.85
+      ],
+      "beta_K_Klarner": [
+        5.576054215431213,
+        4.429684710502626,
+        3.5943101763725283,
+        2.9143140673637387,
+        2.337319386005402,
+        1.899487119913101,
+        1.6853024423122402,
+        1.409082597494125
+      ],
+      "beta_KP20": [
+        4.467403006553649,
+        3.5224739670753484,
+        2.8392394185066223,
+        2.2875617146492004,
+        1.8234123647212983,
+        1.472603636980057,
+        1.2979374468326568,
+        1.0568165719509124
+      ],
+      "beta_K4D_gen": [
+        4.105231165885925,
+        3.2260805487632744,
+        2.592756068706512,
+        2.0833114266395567,
+        1.6563374578952788,
+        1.3332650125026704,
+        1.169828587770462,
+        0.9348797976970673
+      ],
+      "beta_K4D_Z2_heur": [
+        3.0932473778724674,
+        2.3982591986656185,
+        1.9056544423103332,
+        1.5161035001277923,
+        1.193126302957535,
+        0.9389849960803985,
+        0.7944743931293488,
+        0.5268935620784759
+      ]
+    },
+    "honest_distinction": {
+      "rigorous_RP_admissible": [
+        "K_Klarner = 50.2821 (any link-adjacent animal, zero dual-surface assumption)",
+        "K_P = 20.0 (WB 34/36 benchmark, 2.2876 at delta=1.3112)",
+        "K_4D^{gen} = 14.9359 (strictly rigorous whenever every dual edge has degree m_{c*} >= 2, incl. m_{c*}=3 SU(2) triple vortices)",
+        "Choosing HK convexity-basin threshold delta_infl(beta=1.5)=1.650 (theta=2.279 rad, WB 36) legally lowers rigorous K_P=20 / K_4D^{gen} bounds below 1.6."
+      ],
+      "heuristic_NOT_rigorous_for_single_threshold_SU2": [
+        "K_4D^{Z_2} = 6.8289 (1.5161 at delta=1.3112): REFUTED for single-threshold SU(2) Gamma_bad by exact m_{c*}=1 and m_{c*}=3 algebraic counterexamples!",
+        "1-cube-per-site Bianchi Z_{Q3}^{bad} subtraction (needs a plaquette-disjoint 3-cube tiling of T_L^4)."
+      ]
+    }
+  },
+  "part3_u1_4d_null_control": {
+    "beta_c_4d_u1_villain_ref": 0.64,
+    "beta_c_4d_u1_wilson_ref": 1.011,
+    "u1_1link_unfixed_4d_cert": 0.1729869879716716,
+    "u1_4d_b4_2x2x2x2_ideal_P2_ceiling": 0.198,
+    "u1_4d_b4_at_ceiling": {
+      "beta": 0.198,
+      "alpha0_ub": 0.1600893358966636,
+      "x_s1": 0.08004466794833182,
+      "au_lin": 999.0,
+      "au_elim": 0.9872916820885818,
+      "rho_P2_elim": 1.001404293953051
+    },
+    "u1_4d_b4_at_villain_0p640": {
+      "beta": 0.64,
+      "alpha0_ub": 0.9980597278221117,
+      "x_s1": 0.4990298639110559,
+      "au_lin": 999.0,
+      "au_elim": 999.0,
+      "rho_P2_elim": 999.0
+    },
+    "top_down_bianchi_chessboard": {
+      "su2_matched_th_1p8872": {
+        "theta_delta_rad": 1.8872172178773956,
+        "beta_chess_K_Klarner": 2.0313820958137505,
+        "beta_chess_KP20": 1.508102649450302,
+        "beta_chess_K4D_gen": 1.3417325794696806,
+        "beta_chess_K4D_Z2_heuristic": 0.8949136435985565,
+        "ratio_K4D_gen_over_4d_b4_ideal": 6.776427169038791,
+        "ratio_K4D_Z2_over_4d_b4_ideal": 4.5197658767603865,
+        "closes_across_villain_0p640": false,
+        "closes_across_wilson_1p011": true
+      },
+      "u1_vortex_th_pi_half": {
+        "theta_delta_rad": 1.5707963267948966,
+        "beta_chess_K_Klarner": 3.0072572827339163,
+        "beta_chess_KP20": 2.252224624156952,
+        "beta_chess_K4D_gen": 2.012103855609894,
+        "beta_chess_K4D_Z2_heuristic": 1.3635920464992521,
+        "ratio_K4D_gen_over_4d_b4_ideal": 10.162140684898453,
+        "ratio_K4D_Z2_over_4d_b4_ideal": 6.88682851767299,
+        "closes_across_villain_0p640": false,
+        "closes_across_wilson_1p011": false
+      },
+      "u1_dirac_th_2pi_3": {
+        "theta_delta_rad": 2.0943951023931953,
+        "beta_chess_K_Klarner": 1.6255341827869412,
+        "beta_chess_KP20": 1.2015938699245452,
+        "beta_chess_K4D_gen": 1.0676272451877598,
+        "beta_chess_K4D_Z2_heuristic": 0.7151611983776093,
+        "ratio_K4D_gen_over_4d_b4_ideal": 5.3920567938775745,
+        "ratio_K4D_Z2_over_4d_b4_ideal": 3.61192524433136,
+        "closes_across_villain_0p640": false,
+        "closes_across_wilson_1p011": true
+      }
+    },
+    "cleanly_fails_to_close": true,
+    "honest_note": "Even using the STRICTLY OPTIMISTIC ideal (Delta_eff=0, eps_r=0) 4D [0,2]^4 B_4 P_2 ceiling and even with the sharp Z_2 closed-surface constant K_4D^{Z_2}=6.8289, 4D Abelian U(1) Heat-Kernel cleanly FAILS to close across both beta_c^V~0.640 and beta_c^W~1.011."
+  },
+  "pincer_verdict": {
+    "wb41_beta_cert_HK_4D_Q4_1111_unif_B4": 0.5461,
+    "wb41_beta_cert_HK_4D_2222_unif_B4": 0.546,
+    "wb41_beta_cert_HK_4D_2222_P2_B4": 0.5475,
+    "wb41_ideal_ceiling_4D_2222_P2_B4": 0.61,
+    "wb39_best_beta_cert_333_P3_Oh": 0.5884,
+    "beta_chess_HK_rig_KP20_d1p3112": 2.2875617146492004,
+    "beta_chess_HK_rig_K4D_gen_d1p3112": 2.0833114266395567,
+    "beta_chess_HK_heur_K4D_Z2_d1p3112": 1.5161035001277923,
+    "beta_chess_HK_rig_K4D_gen_d1p650": 1.333045941591263,
+    "pincer_ratio_KP20_over_4D_B4": 4.178194912601279,
+    "pincer_ratio_K4D_gen_over_4D_B4": 3.8051350258256744,
+    "pincer_ratio_K4D_gen_over_WB39_0p5884": 3.5406380466341885,
+    "pincer_ratio_K4D_Z2_heur_over_WB39_0p5884": 2.576654486960898,
+    "honest_summary": "With 100% ruthless honesty (zero MC, zero scipy, outward-rounded np.nextafter): (1) True unfixed 4D [0,2]^4 + full B_4 (384) certifies beta_cert^{HK,4D} = 0.5475 (P2+B4; Unif+B4 = 0.5460; Q4 [0,1]^4 = 0.5461; ideal Delta=eps=0 ceiling = 0.6100) \u2014 strictly beating WB 35 (0.50097) and the unfixed 1-link ceiling (0.5187), but HONESTLY below WB 39's temporal-gauge 3x3x3 P3 + O_h (0.5884, ideal 0.6847) because unfixed 4D starts at d_ext^{dyn}=18 vs temporal gauge's 14. (2) Dual-surface topology audit refutes K_4D^{Z_2}=6.8289 for single-threshold SU(2) contours via exact m_{c*}=1 and m_{c*}=3 counterexamples; the sharp general closed-surface constant is K_4D^{gen}=14.9359 (giving 2.0833 at delta=1.3112, ratio 3.81x vs 4D B4 and 3.54x vs WB 39; vs K_P=20's 2.2876 and Klarner's 2.9143). Moving to HK's own convexity-basin delta_infl(1.5)=1.650 lowers K_4D^{gen} to 1.3330 (K_P=20 to 1.4724). (3) 4D U(1) Heat-Kernel / Villain null control cleanly FAILS to close across beta_c^V~0.640 and beta_c^W~1.011."
+  }
+}

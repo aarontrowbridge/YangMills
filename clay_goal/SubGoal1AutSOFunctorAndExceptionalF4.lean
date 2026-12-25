@@ -1,3 +1,9 @@
+/-
+NOTE (25 December 2026). This file does not construct a realization of F4. `F4Subgroup` is the closed
+group of automorphisms of the traceless Albert product inside SO(26). That it is connected, that it
+has dimension 52 and that it is F4 is not proved. `f4_lieDim`, `f4_h_vee` and `f4_centerOrder` read
+off numbers attached to the label `.F4`; they say nothing about `F4Subgroup`.
+-/
 import ClayMillenniumTargetHardened
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Block

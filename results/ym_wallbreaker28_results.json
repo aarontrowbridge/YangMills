@@ -1,5 +1,5 @@
 {
-  "experiment": "YM Wall-Breaker 28: Exact 48-Element O_h Min Breakthrough + 4x4x4 Certification + 5*beta Barrier Anatomy",
+  "experiment": "YM Wall-Breaker 28: minimum over the 48 elements of O_h, 4x4x4 block, and the role of the 5*beta term",
   "action_convention": {
     "wilson_action": "S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p)",
     "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-28)",
@@ -472,7 +472,7 @@
         "kind": "wb28_unif"
       },
       {
-        "method": "3x3x3 Unif + O_h (WB28) \u2605",
+        "method": "3x3x3 Unif + O_h (WB28)",
         "beta": 0.4209,
         "kind": "wb28_unif"
       },
@@ -487,7 +487,7 @@
         "kind": "wb28_per"
       },
       {
-        "method": "2x2x2 P2 + O_h (WB28) \u2605",
+        "method": "2x2x2 P2 + O_h (WB28)",
         "beta": 0.4292,
         "kind": "wb28_rec"
       },
@@ -502,6 +502,6 @@
         "kind": "ideal"
       }
     ],
-    "honest_scientific_verdict": "SHATTERS 0.429 ZERO-MC (+0.0257 jump over WB 26's 0.4035, 86.8% of the 50-year WB 15 -> 0.440687 gap closed; remaining gap = 0.0115 = 2.5%!) via the exact 48-element O_h automorphism elementwise minimum D^Oh[u, e0] = min_{g in O_h} D[g(u), g(e0)] with FULL ||S_m|| = 5*beta INTACT, zero MC, and IEEE-754 outward-rounded np.nextafter intervals: 2x2x2 P2 = 0.4292 (rho_ub = 0.994934), 3x3x3 P3 = 0.4264, 4x4x4 P3 = 0.4216, NEW UNIFORM RECORD 3x3x3 48x = 0.4209. HISTORIC PROOF: With O_h min, even FULL ||S_m|| = 5*beta at (Delta_eff = 0, eps_r = 0) reaches 0.4437 > 0.440687! So WB 29 only needs to sharpen K_1(5*beta) linearization (Delta_eff, eps_r) \u2014 OR break s_all <= 4.75 \u2014 to unconditionally SMASH 0.440687 zero-MC!"
+    "honest_scientific_verdict": "Computed, not independently verified: +0.0257 over WB 26's 0.4035, 86.8% of the distance from WB 15 to 0.440687; 0.0115 remains. Method: the 48-element O_h automorphism elementwise minimum D^Oh[u, e0] = min_{g in O_h} D[g(u), g(e0)] with FULL ||S_m|| = 5*beta INTACT, zero MC, and IEEE-754 outward-rounded np.nextafter intervals: 2x2x2 P2 = 0.4292 (rho_ub = 0.994934), 3x3x3 P3 = 0.4264, 4x4x4 P3 = 0.4216, NEW UNIFORM RECORD 3x3x3 48x = 0.4209. With the O_h minimum, full ||S_m|| = 5*beta at (Delta_eff = 0, eps_r = 0) reaches 0.4437 > 0.440687! So WB 29 only needs to sharpen K_1(5*beta) linearization (Delta_eff, eps_r) \u2014 OR break s_all <= 4.75 \u2014 to pass 0.440687 with this method."
   }
 }

@@ -1,3 +1,9 @@
+/-
+NOTE (25 December 2026). The reductions in this file end in `OSAxioms4D G` and
+`ClayYangMillsSolution G`, which are known to be too weak (see known_defects/). The input
+`BalabanContinuumAtoms` contains the mass gap as a hypothesis (`hCluster_lat`), and its lattice
+functionals `S_lat` are not tied to the Wilson measure. See docs/WHAT_IS_PROVED.md.
+-/
 import YangMills.YMMassGapClosures
 import ClayMillenniumTarget
 

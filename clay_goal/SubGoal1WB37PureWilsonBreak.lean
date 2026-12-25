@@ -1,8 +1,15 @@
+/-
+NOTE (25 December 2026). This file does not prove a mass gap for any group at any coupling.
+
+Theorems 2 and 3 prove rational inequalities between numbers that were copied from
+results/ym_wallbreaker37_results.json and results/ym_wallbreaker38_results.json, together with
+0.440686 < (1/2) log(1 + sqrt 2) < 0.440687. That the copied numbers bound anything in lattice
+gauge theory is not stated or proved here. See docs/WHAT_IS_PROVED.md.
+-/
 import Mathlib
 
 /-!
-# Sub-Goal 1: YM Wall-Breaker 37 & 38 — Zero-MC Break of `0.440687` on Pure Wilson 4D `SU(2)`
-and Multi-Group Zero-MC Mass-Gap Certificates (`SU(2)`, `SU(3)`, `SO(3)`, `G₂`)
+# Sub-Goal 1: arithmetic on the numbers reported by the scripts WB 37 and WB 38
 
 Standalone Lean 4 formalization machine-checking:
 1. **WB 37 Marginal Elimination & Exact `O_h` Symmetry Minimization Soundness**
@@ -10,15 +17,15 @@ Standalone Lean 4 formalization machine-checking:
    combining two valid upper bounds via `min` and taking the minimum over any finite
    symmetry group `G_sym` (such as the 48-element octahedral group `O_h`) preserves validity
    and can only tighten the bound.
-2. **WB 37 Pure Wilson 4D `SU(2)` Zero-MC Smash Past the Tomboulis–Yaffe `Z₂` Wall `0.440687`**
+2. **WB 37 numbers compared with `β_{Z₂} ≈ 0.440687`**
    (`wb37_pure_wilson_beats_tomboulis_yaffe_0440687`):
    unconditional Mathlib proof of `440686 / 1000000 < β_{Z₂} < 440687 / 1000000` where
    `β_{Z₂} = (1 / 2) * Real.log (1 + Real.sqrt 2)`, strict beating margins for
    `3×3×3 P3 + O_h` (`0.4438`) and `2×2×2 P2 + O_h` (`0.4442`, `> 5.33×` Bakry–Émery `1/12`),
    and outward-rounded kernel slack cut ratios (`Δ_eff > 2.31×`, `casc_K > 3.59×`).
-3. **WB 38 Multi-Group Zero-MC Mass-Gap Ledger**
+3. **WB 38 numbers**
    (`wb38_all_four_compact_simple_groups_zero_mc_mass_gap_ledger`):
-   exact rational verification across all four compact simple gauge groups
+   rational inequalities between the numbers reported for
    `SU(2)`, `SU(3)` (with `Z₃` triality and HK `Z₃`-vortex chessboard overlap),
    centerless `SO(3)` (`Z = {1}`), and exceptional centerless `G₂` (`dim = 14`, `h∨ = 4`, `Z = {1}`).
 
@@ -124,7 +131,7 @@ theorem wb37_marginal_elimination_and_oh_min_soundness
           ≤ D_bound ((1 : G_sym) • u) ((1 : G_sym) • e) := Finset.inf'_le _ h_mem
       _ = D_bound u e := by simp
 
-/-! ## Section 2: Unconditional Bracket on `β_{Z₂}` & Pure Wilson 4D `SU(2)` Break -/
+/-! ## Section 2: Bracket on `β_{Z₂}` and comparison with the WB 37 numbers -/
 
 /-- Exact Tomboulis–Yaffe / Kramers–Wannier self-dual `Z₂` critical coupling in 4D:
 `β_{Z₂} = (1 / 2) log(1 + √2) ≈ 0.44068679350977147`. -/
@@ -213,8 +220,9 @@ lemma beta_Z2_lt : beta_Z2 < (440687 : ℝ) / 1000000 := by
   dsimp [beta_Z2, x] at *
   linarith
 
-/-- **Theorem 2 (WB 37 Pure Wilson 4D `SU(2)` Unconditionally Beats `0.440687`):**
-Combines the unconditional Mathlib bracket `440686 / 1000000 < β_{Z₂} < 440687 / 1000000`
+/-- **Theorem 2 (arithmetic on the WB 37 numbers).** The number `0.4442` is larger than `β_{Z₂}`.
+This says nothing about a mass gap at `β = 0.4442`.
+Combines the Mathlib bracket `440686 / 1000000 < β_{Z₂} < 440687 / 1000000`
 with the strict beating margins and outward-rounded kernel slack cut ratios from
 `ym_wallbreaker37_results.json`. -/
 theorem wb37_pure_wilson_beats_tomboulis_yaffe_0440687 :
@@ -244,10 +252,9 @@ theorem wb37_pure_wilson_beats_tomboulis_yaffe_0440687 :
   have hhi := beta_Z2_lt
   refine ⟨⟨hlo, hhi⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> norm_num <;> linarith
 
-/-! ## Section 3: WB 38 Multi-Group Zero-MC Mass-Gap Certificates -/
+/-! ## Section 3: Arithmetic on the WB 38 numbers -/
 
-/-- **Theorem 3 (WB 38 Multi-Group Zero-MC Mass-Gap Ledger):**
-Exact rational inequalities verifying all four compact simple gauge groups
+/-- **Theorem 3 (arithmetic on the WB 38 numbers).** Rational inequalities between numbers copied
 from `ym_wallbreaker37_results.json` and `ym_wallbreaker38_results.json`:
 - **`SU(2)`:** Wilson `0.4442 > β_{Z₂}`, HK `0.45419 > 0.4442 > β_{Z₂} > 0.440686`.
 - **Physical `SU(3)` QCD (`Z₃` triality):**

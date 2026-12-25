@@ -1,3 +1,15 @@
+/-
+NOTE (25 December 2026): this statement is weaker than intended.
+
+`OSAxioms4D G` and `ClayYangMillsSolution G` contain no link to the lattice Wilson measure, and
+their fields `S_cont`, `(V, B, S)` and `G_rad` are not tied to each other. They can be filled with
+simple explicit data that have nothing to do with gauge theory. The second version of the target,
+in ClayMillenniumTargetHardened.lean, extends this one and has the same defect.
+
+See known_defects/README.md and known_defects/V2TargetTrivial.lean. The statements below are left
+unchanged so that references to them still make sense. A proof of this target, or of an implication
+that ends in it, is not evidence about the Yang-Mills mass gap problem.
+-/
 import YangMills.YMMassGapClosures
 import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic

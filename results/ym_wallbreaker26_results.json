@@ -1020,7 +1020,7 @@
         "kind": "wb26_p3"
       },
       {
-        "method": "2x2x2 P2 3-orb (WB26) \u2605",
+        "method": "2x2x2 P2 3-orb (WB26)",
         "beta": 0.4035,
         "kind": "wb26_rec"
       },
@@ -1035,6 +1035,6 @@
         "kind": "z2"
       }
     ],
-    "honest_scientific_verdict": "Does NOT beat Tomboulis-Yaffe Z_2 (0.440687) zero-MC (gap = 0.0372), but sets THREE decisive new outward-rounded IEEE-754 zero-MC records: (1) BREAKS 0.4000 FOR THE FIRST TIME via 2x2x2 P2 + WB 26 Thms 2-3: beta_cert = 0.4035 (+0.0075 vs WB 23 0.3960, 57.2% of WB15->Z_2 gap closed); (2) NEW UNIFORM RECORD via 3x3x3 48x + WB 26 Thms 2-3: beta_cert^(unif) = 0.3881 (+0.0122 vs WB 23 0.3759); (3) First outward-rounded 3x3x3 P3 6-orbit bound: beta_cert^(P3) = 0.4018. Crucial structural discovery: even with ZERO curvature error (Delta_eff = 0) and ZERO Holley-Stroock error (eps_r = 0), independent single-link worst-case ||S_m|| = 5 beta decoupling hits a HARD CEILING at 0.4132 (2x2x2 P2) and 0.4115 (3x3x3 P3) because u_{1/2}(5 beta) = 0.4650 is 4.25x larger than u_{1/2}(beta) = 0.1093. Smashing 0.440687 zero-MC requires breaking the ||S_m|| = 5 beta single-link decoupling barrier."
+    "honest_scientific_verdict": "Does NOT beat Tomboulis-Yaffe Z_2 (0.440687) zero-MC (gap = 0.0372), and gives three outward-rounded values (computed, not independently verified): (1) 2x2x2 P2 + WB 26 Thms 2-3: beta_cert = 0.4035 (+0.0075 vs WB 23 0.3960, 57.2% of WB15->Z_2 gap closed); (2) 3x3x3 48x + WB 26 Thms 2-3: beta_cert^(unif) = 0.3881 (+0.0122 vs WB 23 0.3759); (3) First outward-rounded 3x3x3 P3 6-orbit bound: beta_cert^(P3) = 0.4018. Crucial structural discovery: even with ZERO curvature error (Delta_eff = 0) and ZERO Holley-Stroock error (eps_r = 0), independent single-link worst-case ||S_m|| = 5 beta decoupling hits a HARD CEILING at 0.4132 (2x2x2 P2) and 0.4115 (3x3x3 P3) because u_{1/2}(5 beta) = 0.4650 is 4.25x larger than u_{1/2}(beta) = 0.1093. Passing 0.440687 with this method requires breaking the ||S_m|| = 5 beta single-link decoupling barrier."
   }
 }

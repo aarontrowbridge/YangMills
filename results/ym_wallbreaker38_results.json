@@ -1959,7 +1959,7 @@
         }
       ]
     },
-    "asymptotic_string_tension_note": "SO(3) has trivial center Z={1}: there are NO center vortices and asymptotic fundamental Wilson loops obey perimeter law (string breaking). Only the unconditional mass gap m_LB(beta_A) > 0 is certified."
+    "asymptotic_string_tension_note": "SO(3) has trivial center Z={1}: there are NO center vortices and asymptotic fundamental Wilson loops obey perimeter law (string breaking). Only the computed bound m_LB(beta_A) > 0 is reported (not independently verified)."
   },
   "g2": {
     "group": "G_2 (exceptional)",
@@ -2440,6 +2440,6 @@
         }
       ]
     },
-    "asymptotic_string_tension_note": "G_2 has trivial center Z={1}: fundamental 7-string breaks via 7x7x7 > 1 gluon screening. Only the unconditional mass gap m_LB(beta) > 0 is certified."
+    "asymptotic_string_tension_note": "G_2 has trivial center Z={1}: fundamental 7-string breaks via 7x7x7 > 1 gluon screening. Only the computed bound m_LB(beta) > 0 is reported (not independently verified)."
   }
 }

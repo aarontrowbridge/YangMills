@@ -2272,16 +2272,16 @@ def main() -> None:
             **curves,
         },
         "honest_scientific_verdict": (
-            f"100% SCIENTIFICALLY HONEST RESULT: Plugging the Lean-verified refined Holley-Stroock constant "
+            f"Computed, not independently verified. Plugging the Lean-verified refined Holley-Stroock constant "
             f"C_HS^{{ref}} = 2*(1 + max(|mu_bar|, |nu_bar|)) into WB23's exact outward-rounded 2x2x2 engine "
-            f"GENUINELY SLASHES C_HS from 4.0000 down to {otab['ridge']['C_HS_ref_hi']:.4f} (Ridge, -{otab['ridge']['reduction_vs_4_pct']:.1f}%), "
+            f"lowers C_HS from 4.0000 down to {otab['ridge']['C_HS_ref_hi']:.4f} (Ridge, -{otab['ridge']['reduction_vs_4_pct']:.1f}%), "
             f"{otab['face']['C_HS_ref_hi']:.4f} (Face, -{otab['face']['reduction_vs_4_pct']:.1f}%), and "
             f"{otab['bulk']['C_HS_ref_hi']:.4f} (Bulk, -{otab['bulk']['reduction_vs_4_pct']:.1f}%), "
             f"setting a NEW outward-rounded zero-MC record: "
             f"beta_cert^(unif) = {b_ref_u:.4f} (vs WB23 {b_wb23_u:.4f}, +{b_ref_u - b_wb23_u:.4f}), "
             f"beta_cert^(P2) = {b_ref_p:.4f} (vs WB23 {b_wb23_p:.4f}, +{b_ref_p - b_wb23_p:.4f}), "
             f"and derivative-form B_deriv reaches beta_cert^(P2) = {b_der_p:.4f} (+{b_der_p - b_wb23_p:.4f}). "
-            f"HOWEVER, it does NOT smash past the Tomboulis-Yaffe Z_2 wall 0.440687 (remaining gap: {BETA_Z2_TY - b_ref_p:.4f})! "
+            f"HOWEVER, it does not pass the Tomboulis-Yaffe Z_2 wall 0.440687 (remaining gap: {BETA_Z2_TY - b_ref_p:.4f})! "
             f"EVEN setting C_HS = 0.0 completely stops at {b_zero_p:.4f} (P2) / {b_zero_u:.4f} (Unif). "
             f"EXACT REASON (term-by-term autopsy at beta = 0.4407): in s_{{3,5}} = alpha_1*(0.25 + C_HS*tanh(eps_1/2)) + Delta_1, "
             f"the Holley-Stroock residual is ONLY {autopsy['s3_5_share_HS_wb23_pct']:.2f}% of s_{{3,5}}, while the linear slope "

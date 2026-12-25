@@ -1,5 +1,5 @@
 {
-  "experiment": "YM Wall-Breaker 37: Pure Wilson 4D SU(2) Zero-MC Smash Past 0.440687 (Theorems 1-4 + Exact 48-Element O_h Min)",
+  "experiment": "YM Wall-Breaker 37: Dobrushin-Shlosman matrix bound for Wilson 4D SU(2) (bounds 1-4 and O_h minimum)",
   "action_convention": {
     "wilson_action": "S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p)",
     "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-37)",
@@ -516,11 +516,11 @@
         "kind": "wb37_per"
       },
       {
-        "method": "2x2x2 P2 + O_h (WB37) \u2605",
+        "method": "2x2x2 P2 + O_h (WB37)",
         "beta": 0.4442,
         "kind": "wb37_rec"
       }
     ],
-    "honest_scientific_verdict": "HISTORIC BREAKTHROUGH \u2014 SMASHES 0.440687 ZERO-MC ON PURE WILSON 4D SU(2) WITH FULL ||S_m|| = 5*beta INTACT, ZERO MC, ZERO scipy, AND ZERO GRID DISCRETIZATION GAP! Outward-rounded IEEE-754 np.nextafter certifications (j_max=12, n_sub=800, n_R=160, Higham Thm 3.1): 2x2x2 P2 + O_h beta_cert = 0.4442 (margin = +0.0035, rho_P2(0.440687) = 0.971432); 3x3x3 P3 + O_h beta_cert = 0.4438 (margin = +0.0031, rho_P3(0.440687) = 0.966799); 3x3x3 Unif 48x + O_h beta_cert = 0.4379 (alpha(0.440687) = 1.023631); 2x2x2 Unif 18x + O_h beta_cert = 0.4327. 0/5,000 violations across all random S^3 vMF + adversarial tilt stress tests."
+    "honest_scientific_verdict": "Computed, not independently verified. With the four bounds stated in the script, the contraction factor is below 1 at beta = 0.440687 for Wilson 4D SU(2). Outward-rounded double precision (j_max=12, n_sub=800, n_R=160): 2x2x2 P2 + O_h beta_cert = 0.4442 (margin = +0.0035, rho_P2(0.440687) = 0.971432); 3x3x3 P3 + O_h beta_cert = 0.4438 (margin = +0.0031, rho_P3(0.440687) = 0.966799); 3x3x3 Unif 48x + O_h beta_cert = 0.4379 (alpha(0.440687) = 1.023631); 2x2x2 Unif 18x + O_h beta_cert = 0.4327. No violation in 5,000 random tests of the bounds, which is a test and not a proof."
   }
 }

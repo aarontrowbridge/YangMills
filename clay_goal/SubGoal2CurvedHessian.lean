@@ -1,3 +1,10 @@
+/-
+NOTE (25 December 2026). The "gap certificates" in Section 3 prove that an explicit formula,
+`phiLowerBound`, is positive on a small interval. No theorem here says that this formula is a lower
+bound for the Hessian of the Wilson action. The later script WB 29 reports an error in the
+derivation of the formula in WB 18 (an off-diagonal term that is not zero). See
+docs/WHAT_IS_PROVED.md.
+-/
 import Mathlib
 
 /-!

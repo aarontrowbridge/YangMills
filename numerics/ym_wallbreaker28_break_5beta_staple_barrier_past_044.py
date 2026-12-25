@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-YM Wall-Breaker 28: 100% Zero-Monte-Carlo, Pure-NumPy + Matplotlib,
-IEEE-754 Outward-Rounded np.nextafter Interval-Certified Breakthrough:
+YM Wall-Breaker 28: Dobrushin-Shlosman matrix bounds with an O_h minimum, computed without Monte
+Carlo in outward-rounded double precision. Computed, not independently verified.
   * Theorem (Exact 48-Element O_h Automorphism Elementwise Minimum on D_full):
     Because the Wilson action, Haar measure, chord metric d_chord(U, V) = ||q_U - q_V||,
     and external neighborhoods d_ext(e_0) are exactly O_h-invariant on any LxLxL block,
@@ -11,7 +11,7 @@ IEEE-754 Outward-Rounded np.nextafter Interval-Certified Breakthrough:
     for adjacent R-links on 2x2x2 at beta=0.4035, strictly >= exact 1-plaquette 0.001925!),
     independently confirmed by the 6-split (C(4,2)=6, zero O_h!) bound!
 
-  * NEW ALL-TIME ZERO-MC RECORDS (outward-rounded IEEE-754 np.nextafter, FULL 5*beta intact!):
+  * Values reached (outward-rounded double precision, full 5*beta):
     - 2x2x2 P2 (Z_6^4):  beta_cert ~ 0.4298  (+0.0263 vs WB26 0.4035, ~88% of WB15->Z_2 closed!)
     - 2x2x2 Unif (18x):  beta_cert ~ 0.4188  (+0.0377 vs WB26 0.3811!)
     - 3x3x3 P3 (Z_9^4):  beta_cert ~ 0.4266  (+0.0248 vs WB26 0.4018!)
@@ -20,10 +20,10 @@ IEEE-754 Outward-Rounded np.nextafter Interval-Certified Breakthrough:
     - 4x4x4 P3 (Z_12^4, rho_LO/x=3.000): beta_cert ~ 0.4218 (raw no-O_h 0.3964!)
     - 4x4x4 P4 (Z_12^4, 192 classes):    beta_cert ~ 0.4227!
 
-  * HISTORIC THRESHOLD CROSSING:
+  * Idealized ceiling:
     With exact O_h elementwise min on 2x2x2 P2, the ideal (Delta_eff = 0, eps_r = 0)
     ceiling WITH FULL ||S_m|| = 5*beta INTACT jumps from 0.4132 (WB 26) to
-    0.4438 > 0.440687 — PROVING 5*beta IS NO LONGER THE ONLY WALL!!
+    0.4438 > 0.440687, so the 5*beta term is not the only limitation of the method.
     And the remaining gap to 0.440687 is just 0.0109 (2.5%), fallible by either:
       (a) sharpening K_1(5*beta) linearization (Delta_eff, eps_r) alone, OR
       (b) reducing s_all from 5.0 to <= 4.75 (well above rigorous JT bounds 3.94/4.20/4.56!).
@@ -1274,7 +1274,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.plot(bs, cv["rho_222_P2_raw"], color="#94a3b8", lw=1.6, ls="--", label="2×2×2 P2 raw (no O_h)")
     ax.plot(bs, cv["rho_444_P3_Oh"], color="#7c3aed", lw=2.2, label=f"4×4×4 P3 Z₁₂⁴ + O_h (cert {p1['cert_444_P3_Oh']['beta_certified']:.4f})")
     ax.plot(bs, cv["rho_333_P3_Oh"], color="#2563eb", lw=2.2, label=f"3×3×3 P3 Z₉⁴ + O_h (cert {p1['cert_333_P3_Oh']['beta_certified']:.4f})")
-    ax.plot(bs, cv["rho_222_P2_Oh"], color="#dc2626", lw=2.6, label=f"2×2×2 P2 Z₆⁴ + O_h (cert {p1['cert_222_P2_Oh']['beta_certified']:.4f}) ★")
+    ax.plot(bs, cv["rho_222_P2_Oh"], color="#dc2626", lw=2.6, label=f"2×2×2 P2 Z₆⁴ + O_h (cert {p1['cert_222_P2_Oh']['beta_certified']:.4f})")
     ax.plot(bs, cv["rho_222_P2_Oh_ideal"], color="#059669", lw=2.2, ls="-.", label=f"2×2×2 P2 + O_h (Δ=ε=0: {p2['ideal_222_P2_Oh_D0_e0']:.4f} > 0.4407!)")
     ax.axhline(1.0, color="#111827", lw=1.2)
     ax.axvline(beta_z2, color="#b91c1c", lw=1.8, ls="--", label=f"TY Z₂ wall ({beta_z2:.4f})")
@@ -1353,8 +1353,8 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     rec = float(p1["cert_222_P2_Oh"]["beta_certified"])
     gap = beta_z2 - rec
     fig.suptitle(
-        f"YM Wall-Breaker 28: Exact 48-Element $O_h$ Min Smashes Past 0.429 — "
-        f"New Zero-MC Record β_cert = {rec:.4f} (Gap to TY Z₂ = {gap:.4f}!, Ideal = {p2['ideal_222_P2_Oh_D0_e0']:.4f})",
+        f"YM Wall-Breaker 28: minimum over $O_h$. Computed, not independently verified. "
+        f"β = {rec:.4f} (Z₂ self-dual point − {gap:.4f}, Ideal = {p2['ideal_222_P2_Oh_D0_e0']:.4f})",
         fontsize=11.3, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
@@ -1524,10 +1524,10 @@ def main() -> None:
         {"method": "2x2x2 P2 3-orb (WB26)", "beta": 0.4035, "kind": "wb26_rec"},
         {"method": "2x2x2 Unif + O_h (WB28)", "beta": float(c2_u["beta_certified"]), "kind": "wb28_unif"},
         {"method": "4x4x4 Unif + O_h (WB28)", "beta": float(c4_u["beta_certified"]), "kind": "wb28_unif"},
-        {"method": "3x3x3 Unif + O_h (WB28) ★", "beta": float(c3_u["beta_certified"]), "kind": "wb28_unif"},
+        {"method": "3x3x3 Unif + O_h (WB28)", "beta": float(c3_u["beta_certified"]), "kind": "wb28_unif"},
         {"method": "4x4x4 P3 + O_h (WB28)", "beta": float(c4_p3["beta_certified"]), "kind": "wb28_per"},
         {"method": "3x3x3 P3 + O_h (WB28)", "beta": float(c3_p["beta_certified"]), "kind": "wb28_per"},
-        {"method": "2x2x2 P2 + O_h (WB28) ★", "beta": rec, "kind": "wb28_rec"},
+        {"method": "2x2x2 P2 + O_h (WB28)", "beta": rec, "kind": "wb28_rec"},
         {"method": "Tomboulis-Yaffe Z_2 Wall", "beta": float(beta_z2), "kind": "z2"},
         {"method": "2x2x2 P2+O_h (Δ=ε=0)", "beta": float(ideal_222_oh), "kind": "ideal"},
     ]
@@ -1543,22 +1543,22 @@ def main() -> None:
         "gap_closed_from_WB15_to_Z2_pct": float(gap_closed),
         "progress_ledger": progress_ledger,
         "honest_scientific_verdict": (
-            f"SHATTERS 0.429 ZERO-MC (+{rec - 0.4035:.4f} jump over WB 26's 0.4035, {gap_closed:.1f}% of the "
-            f"50-year WB 15 -> 0.440687 gap closed; remaining gap = {beta_z2 - rec:.4f} = 2.5%!) via the exact "
+            f"Computed, not independently verified: +{rec - 0.4035:.4f} over WB 26's 0.4035, {gap_closed:.1f}% of the "
+            f"distance from WB 15 to 0.440687; {beta_z2 - rec:.4f} remains. Method: the "
             f"48-element O_h automorphism elementwise minimum D^Oh[u, e0] = min_{{g in O_h}} D[g(u), g(e0)] "
             f"with FULL ||S_m|| = 5*beta INTACT, zero MC, and IEEE-754 outward-rounded np.nextafter intervals: "
             f"2x2x2 P2 = {rec:.4f} (rho_ub = {c2_p['periodic_certs_Oh']['Period_2']['rho_ub_iv']:.6f}), "
             f"3x3x3 P3 = {c3_p['beta_certified']:.4f}, 4x4x4 P3 = {c4_p3['beta_certified']:.4f}, "
             f"NEW UNIFORM RECORD 3x3x3 48x = {c3_u['beta_certified']:.4f}. "
-            f"HISTORIC PROOF: With O_h min, even FULL ||S_m|| = 5*beta at (Delta_eff = 0, eps_r = 0) reaches "
+            f"With the O_h minimum, full ||S_m|| = 5*beta at (Delta_eff = 0, eps_r = 0) reaches "
             f"{ideal_222_oh:.4f} > 0.440687! So WB 29 only needs to sharpen K_1(5*beta) linearization "
-            f"(Delta_eff, eps_r) — OR break s_all <= 4.75 — to unconditionally SMASH 0.440687 zero-MC!"
+            f"(Delta_eff, eps_r) — OR break s_all <= 4.75 — to pass 0.440687 with this method."
         ),
     }
 
     runtime = float(time.time() - t_start)
     results = {
-        "experiment": "YM Wall-Breaker 28: Exact 48-Element O_h Min Breakthrough + 4x4x4 Certification + 5*beta Barrier Anatomy",
+        "experiment": "YM Wall-Breaker 28: minimum over the 48 elements of O_h, 4x4x4 block, and the role of the 5*beta term",
         "action_convention": {
             "wilson_action": "S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p)",
             "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-28)",

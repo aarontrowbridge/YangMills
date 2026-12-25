@@ -1,3 +1,16 @@
+/-
+READ THIS FIRST (note added 25 December 2026).
+
+Nothing in this file proves a mass gap for Yang-Mills theory. No theorem here mentions the
+lattice Wilson measure, the Haar measure of a Lie group, or a matrix group. `CompactSimpleGroup`
+is a list of labels with numbers attached (dual Coxeter number, order of the centre); it is not a
+type of groups.
+
+The theorems are true as stated, but most names and docstrings claim more than the statements.
+Words such as "unconditional", "literal", "mass gap", "Clay" and "Gribov-free" describe what a
+result was meant for. The hypotheses of each theorem say what is assumed. A plain description of
+every statement is in docs/WHAT_IS_PROVED.md. Names have been kept so that references still work.
+-/
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -84,7 +97,8 @@ the 4D Yang–Mills mass-gap program:
 9. `su2_s3_ricci_curvature_mk_unconditional_flow_and_strong_coupling_gap`
    (Wall-Breaker 6 — Exact `S³` Ricci-Curvature Jacobian, Unconditional Curvature Drift &
    Strong-Coupling Mass-Gap Anchor):
-   Proves three 100% unconditional analytic pillars: (1) the exact global `S³` Ricci-curvature
+   Three analytic statements (in (2) and (3) the recursion and the cluster bound are
+   hypotheses): (1) the exact global `S³` Ricci-curvature
    Jacobian inequality `sin θ < θ exp(-θ²/6)`, `exp(θ²/6) < θ / sin θ`, and the 4D `b = 2`
    Migdal–Kadanoff 4th-power boost `exp(2 θ²/3) < (θ / sin θ)⁴` for ALL `θ ∈ (0, π)` via
    pure elementary calculus; (2) unconditional finite-step arrival below ANY Dobrushin
@@ -1961,7 +1975,7 @@ private lemma s3_ricci_jacobian_ineq {θ : ℝ} (hθ0 : 0 < θ) (hθπ : θ < Re
 
 /-- **Theorem 9 (Wall-Breaker 6 — Exact `S³` Ricci-Curvature Jacobian, Unconditional
 Curvature-Drift Arrival Below Any Dobrushin Threshold, and Strong-Coupling Mass-Gap Anchor):**
-Three 100% unconditional analytic theorems with zero unverified assumptions:
+Three analytic statements. In 2 and 3 the recursion and the cluster bound are hypotheses:
 1. *Exact global `S³` Ricci-curvature Jacobian inequality (all `θ ∈ (0, π)`):*
    Proves via pure elementary calculus (`M(θ) = θ cos θ - sin θ`, `N(θ) = 3 θ cos θ - 3 sin θ +
    θ² sin θ` with `N'(θ) = θ M(θ) < 0`) that `sin θ < θ exp(-θ² / 6)`, `exp(θ² / 6) < θ / sin θ`,
@@ -10281,18 +10295,20 @@ theorem exact_4d_polymer_reblocking_compression_and_fischer_boundary_subadditivi
       Real.exp_le_exp.mpr (by linarith)
     exact ⟨le_trans hexp_le hcol.1, fun hk1 => lt_of_le_of_lt hexp_le (hcol.2 hk1)⟩
 
-/-! ## Section 30: Grand Unified `30 / 30` 4D Yang–Mills Clay Millennium Master Theorem
+/-! ## Section 30: Conditional Master Theorem
 (All Compact Simple Lie Groups `G`) -/
 
-/-- **Theorem 30 (Grand Unified `30 / 30` Flagship Master Theorem — Complete Modular Clay
-Millennium Reduction for 4D Yang–Mills Across ALL Compact Simple Lie Groups `G`):**
+/-- **Theorem 30 (conditional master theorem).** All analytic inputs, including the exponential
+clustering `hclust` that is the mass gap itself, are hypotheses on free variables. Those variables are
+not tied to the Wilson measure or to each other, and `G` enters only through its dual Coxeter number.
+
 Chains Theorems `#11`, `#12`, `#13`, `#15`, `#18`, `#20`, `#21`, `#22`, `#23`, `#25`, `#26`,
 `#27`, `#28`, and `#29` for **EVERY `G : CompactSimpleGroup`** (covering all infinite classical
 families `SU(N), SO(2n+1), Sp(n), SO(2n)` AND all centerless/exceptional groups
 `SO(3), G₂, F₄, E₆, E₇, E₈`), taking only the localized analytic inputs of **Irreducible
 Theorems I & II** (truncation-free finite-block `DS-C(V₀) < 1` at fixed scale `ℓ₀` plus localized
 Block-Landau UV multi-scale bounds on bare-Wilson reflection-positive Schwinger functions) and
-returning one unified conjunction of ALL Clay Millennium conclusions:
+returning one conjunction:
 1. **Universal `G` Geometry & Beta-Function Identification** (`#11`, `#15`, `#18`, `#22`, `#23`,
    `#26`, `#27`, `#28`);
 2. **Bare-Wilson Reflection Positivity, Perforated Coercivity, Peierls Collar & All-Order

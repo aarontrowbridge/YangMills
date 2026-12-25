@@ -5,7 +5,7 @@ IEEE-754 Outward-Rounded np.nextafter Interval-Certified Attack on the
 144-Link 3x3x3 Spatial Block (4D SU(2), beta = 4/g^2) with Sharp Tilted
 Covariance Theorems (4x Reduction vs WB 23), Orbit-Stratified Period-3 Cover,
 2x2x2 Record Update, 4x4x4 Period-1..4 Structural Audit, and Honest Slack
-Autopsy vs the 50-Year 0.440687 Tomboulis-Yaffe Z_2 Wall.
+Autopsy vs the Z_2 self-dual point 0.440687. Computed, not independently verified.
 
 Action convention (universal across YM Wall-Breakers 1-26, beta = 4/g^2):
     S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p),
@@ -53,7 +53,7 @@ Three zero-MC computations:
     - 3x3x3 Uniform 48x (Method 2C, WB 26 T2+T3) — NEW UNIFORM RECORD!
     - 3x3x3 Period-3 6-orbit (Method 2C, WB 26 T2+T3, Collatz-Wielandt).
     - 2x2x2 Uniform 18x & Period-2 3-orbit (Method 2C, WB 26 T2+T3, Collatz-Wielandt)
-      — breaks 0.4000 zero-MC unconditionally!
+      — passes 0.4000.
     - Exact S_ext = 0 reference on 2x2x2 and 3x3x3.
 
   Part 3 — Exact Slack Autopsy & Honest Verdict vs Tomboulis-Yaffe Z_2 (0.440687):
@@ -1883,7 +1883,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.plot(bs, curves["alpha_222_unif_wb26"], color="#64748b", lw=1.8, ls="--", label=f"2×2×2 Unif 18× (cert {p2['cert_222_unif_wb26']['beta_certified']:.4f})")
     ax.plot(bs, curves["alpha_333_unif_wb26"], color="#0f766e", lw=2.2, label=f"3×3×3 Unif 48× (cert {p2['cert_333_unif_wb26']['beta_certified']:.4f})")
     ax.plot(bs, curves["rho_333_P3_wb26"], color="#2563eb", lw=2.2, label=f"3×3×3 P3 6-orb (cert {p2['cert_333_P3_wb26']['beta_certified']:.4f})")
-    ax.plot(bs, curves["rho_222_P2_wb26"], color="#dc2626", lw=2.5, label=f"2×2×2 P2 3-orb (cert {p2['cert_222_P2_wb26']['beta_certified']:.4f}) ★")
+    ax.plot(bs, curves["rho_222_P2_wb26"], color="#dc2626", lw=2.5, label=f"2×2×2 P2 3-orb (cert {p2['cert_222_P2_wb26']['beta_certified']:.4f})")
     ax.plot(bs, curves["rho_333_P3_ideal"], color="#9333ea", lw=1.7, ls=":", label="3×3×3 P3 ideal (Δ=0, ε=0)")
     ax.plot(bs, curves["rho_222_P2_ideal"], color="#f59e0b", lw=1.7, ls="-.", label="2×2×2 P2 ideal (Δ=0, ε=0)")
     ax.axhline(1.0, color="#111827", lw=1.3, ls="-", alpha=0.8)
@@ -2107,7 +2107,7 @@ def main() -> None:
         {"method": "3x3x3 Unif 48x (WB26)", "beta": unif_rec, "kind": "wb26_unif"},
         {"method": "2x2x2 P2 3-orb (WB23)", "beta": 0.3960, "kind": "wb23"},
         {"method": "3x3x3 P3 6-orb (WB26)", "beta": p3_beta, "kind": "wb26_p3"},
-        {"method": "2x2x2 P2 3-orb (WB26) ★", "beta": rec_beta, "kind": "wb26_rec"},
+        {"method": "2x2x2 P2 3-orb (WB26)", "beta": rec_beta, "kind": "wb26_rec"},
         {"method": "5b-Barrier Ideal (D=0,e=0)", "beta": float(b222_ideal_fl), "kind": "ideal"},
         {"method": "Tomboulis-Yaffe Z_2 Wall", "beta": float(beta_z2), "kind": "z2"},
     ]
@@ -2134,17 +2134,17 @@ def main() -> None:
         "progress_ledger": progress_ledger,
         "honest_scientific_verdict": (
             f"Does NOT beat Tomboulis-Yaffe Z_2 (0.440687) zero-MC (gap = {beta_z2 - rec_beta:.4f}), "
-            f"but sets THREE decisive new outward-rounded IEEE-754 zero-MC records: "
-            f"(1) BREAKS 0.4000 FOR THE FIRST TIME via 2x2x2 P2 + WB 26 Thms 2-3: beta_cert = {rec_beta:.4f} "
+            f"and gives three outward-rounded values (computed, not independently verified): "
+            f"(1) 2x2x2 P2 + WB 26 Thms 2-3: beta_cert = {rec_beta:.4f} "
             f"(+{rec_beta - 0.3960:.4f} vs WB 23 0.3960, {gap_closed_pct:.1f}% of WB15->Z_2 gap closed); "
-            f"(2) NEW UNIFORM RECORD via 3x3x3 48x + WB 26 Thms 2-3: beta_cert^(unif) = {unif_rec:.4f} "
+            f"(2) 3x3x3 48x + WB 26 Thms 2-3: beta_cert^(unif) = {unif_rec:.4f} "
             f"(+{unif_rec - 0.3759:.4f} vs WB 23 0.3759); "
             f"(3) First outward-rounded 3x3x3 P3 6-orbit bound: beta_cert^(P3) = {p3_beta:.4f}. "
             f"Crucial structural discovery: even with ZERO curvature error (Delta_eff = 0) and ZERO "
             f"Holley-Stroock error (eps_r = 0), independent single-link worst-case ||S_m|| = 5 beta "
             f"decoupling hits a HARD CEILING at {b222_ideal_fl:.4f} (2x2x2 P2) and {b333_ideal_fl:.4f} (3x3x3 P3) "
             f"because u_{{1/2}}(5 beta) = {u1_5b:.4f} is {u1_5b/u1_1b:.2f}x larger than u_{{1/2}}(beta) = {u1_1b:.4f}. "
-            f"Smashing 0.440687 zero-MC requires breaking the ||S_m|| = 5 beta single-link decoupling barrier."
+            f"Passing 0.440687 with this method requires breaking the ||S_m|| = 5 beta single-link decoupling barrier."
         ),
     }
 

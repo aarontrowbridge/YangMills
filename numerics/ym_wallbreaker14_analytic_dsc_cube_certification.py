@@ -1267,7 +1267,7 @@ def run_cluster_b_plaquette_ladders() -> Dict[str, object]:
             "Every cycle-free tree or 1xK ladder of spatial plaquettes adds 3 links per plaquette, "
             "so its asymptotic external degree per link is strictly >= 10.0 (beta ceiling ~0.339). "
             "Thus 1x20 plaquette-ladder DS strictly beats Gibbs telescoping L=2 (0.3366 > 0.3336) "
-            "with 100% zero-MC rigor, while crossing the 50-year Tomboulis-Yaffe Z_2 wall (0.4407) "
+            "with 100% zero-MC rigor, while crossing the Tomboulis-Yaffe Z_2 wall (0.4407) "
             "via pure finite-block DS requires integrating closed 3-cube cycles Q_3 (8.0 ext/link)."
         ),
     }
@@ -1490,7 +1490,7 @@ def build_progress_ledger(
                 f"(3) Exact cycle-free 1x20 spatial plaquette ladder reaches 0.3366 (+33.3% over WB9, "
                 f"4.04x above Bakry-Emery), STRICTLY BEATING Gibbs telescoping L=2 (0.3336) with pure "
                 f"analytic Dobrushin-Shlosman! However, cycle-free plaquette ladders saturate near ~0.339 "
-                f"(asymptotic ext degree 10/link), leaving a 0.1041 gap to the 50-year Tomboulis-Yaffe Z_2 "
+                f"(asymptotic ext degree 10/link), leaving a 0.1041 gap to the Tomboulis-Yaffe Z_2 "
                 f"wall (0.4407) and [0.4407, 2.20] to WB8's L_0=2..3 crossover."
             ),
         },

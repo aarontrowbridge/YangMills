@@ -1,3 +1,10 @@
+/-
+NOTE (25 December 2026). The reductions in this file assume what they are meant to deliver. Each of
+the three routes has a field (`hDS_to_wilson`, `hTY_to_wilson`, `hSC_to_wilson`) that already bounds
+the plaquette correlation of the lattice measure by a decaying quantity. The conclusion,
+`CrossoverBridgeData G`, only asks for clustering at some coupling beta_0 > 0, which strong coupling
+would satisfy. See docs/WHAT_IS_PROVED.md.
+-/
 import YangMills.YMMassGapClosures
 import ClayMillenniumTarget
 

@@ -15,7 +15,7 @@ Action convention (universal across YM Wall-Breakers 1-35, beta = 4/g^2):
         exp(beta * sigma_p) = cosh(beta) * (1 + tanh(beta) * sigma_p),
         self-dual wall: beta_{Z2} = (1/2) log(1 + sqrt(2)) = 0.44068679350977147...
 
-Rigorous Theorems Proved & Interval-Certified in WB 35 (ZERO hand-waving):
+Statements used (argued here, not proved in Lean, not independently checked):
   1. Theorem 1 (Exact Unbranched-Edge 1/d_j Cancellation on SU(2)):
      Partition E(S) = E_2 u E_br (E_2 = {m_l = 2}, E_br = {m_l >= 3}) and partition S
      across E_2 into connected unbranched ribbons {S_a}_{a=1}^F.
@@ -1678,7 +1678,7 @@ def make_figure(data: Dict, out_path: Path) -> None:
     lad = data["part2_K4D_rigor_ladder"]
     labels_k = [
         "Unbranched m=2\n(diag. only)",
-        "WB 35 Z₂ (rem=6−d,\nb(d)=d/2) ★",
+        "WB 35 Z₂ (rem=6−d,\nb(d)=d/2)",
         "WB 33 Z₂ (rem=5,\nexcess-deg)",
         "WB 35 Gen deg≥2\n(rem=6−d, b=d/2)",
         "WB 33 Gen deg≥2\n(excess-deg)",
@@ -1722,7 +1722,7 @@ def make_figure(data: Dict, out_path: Path) -> None:
         ("Z₂ 4D (tanh β)\nWB 33 → 35", WB33_REF["Z2_FP"], certs["Z2"]["KP"]["beta_cert"], certs["Z2"]["FP"]["beta_cert"], False),
         ("Pure Wilson SU(2)\nWB 33 → 35", WB33_REF["W_L3_FP"], certs["W_L3"]["KP"]["beta_cert"], certs["W_L3"]["FP"]["beta_cert"], False),
         ("WB 26 DS-C\n(prev. record)", None, None, BETA_WB26_REC, False),
-        ("HK (OS-RP) SU(2)\nWB 33 → 35 ★", WB33_REF["HK_L3_FP"], certs["HK_L3"]["KP"]["beta_cert"], certs["HK_L3"]["FP"]["beta_cert"], False),
+        ("HK (OS-RP) SU(2)\nWB 33 → 35", WB33_REF["HK_L3_FP"], certs["HK_L3"]["KP"]["beta_cert"], certs["HK_L3"]["FP"]["beta_cert"], False),
         ("Wilson unbr. m=2\n(diag., N₀=13)", WB33_REF["W_unbr_FP"], certs["W_unbr"]["KP"]["beta_cert"], certs["W_unbr"]["FP"]["beta_cert"], True),
         ("HK unbr. m=2\n(diag., N₀=13)", WB33_REF["HK_unbr_FP"], certs["HK_unbr"]["KP"]["beta_cert"], certs["HK_unbr"]["FP"]["beta_cert"], True),
     ]
@@ -1943,8 +1943,8 @@ def main() -> None:
             "wb35_wilson_unbr_diag_N0_13_FP": certs["W_unbr"]["FP"]["beta_cert"],
             "wb35_hk_unbr_diag_N0_13_FP": certs["HK_unbr"]["FP"]["beta_cert"],
             "honest_assessment": (
-                "Every single theorem in WB 35 is 100% rigorous with zero gaps on arbitrary branched "
-                "seams (m_l = 2..6), 6j vertices, and 4D entropy: (1) Exact E_2 contraction proves "
+                "Computed, not independently verified. The statements are argued in the script docstring for "
+                "arbitrary branched seams (m_l = 2..6), 6j vertices, and 4D entropy: (1) Exact E_2 contraction proves "
                 "16x-4096x reductions vs OS (0 violations on all 8 WB 33 integrals + RP^2); "
                 "(2) Theorem 2 (3-plane E_{2,X}-contracted Haar L^3) eliminates d_j*||chi_j||_{L^3} "
                 "on every coplanar m_l = 2 merge; (3) Theorem 3 (exact b(d)=d/2, rem=6-d, e^{2 alpha n}) "

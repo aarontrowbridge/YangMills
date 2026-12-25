@@ -1,0 +1,6 @@
+common beta [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25]
+beta=2.25 side g^2 S=7.11 | time S/2: flux 0.029 diag 0.006 others +0.021 | D=0.164(0.003) max err 0.0018 | 1sigma:inconsistent 2sigma:PASS 3sigma:PASS 4sigma:PASS
+beta=2.50 side g^2 S=6.40 | time S/2: flux 0.065 diag 0.020 others +0.035 | D=0.338(0.004) max err 0.0020 | 1sigma:PASS 2sigma:PASS 3sigma:PASS 4sigma:PASS
+beta=2.75 side g^2 S=5.82 | time S/2: flux 0.126 diag 0.054 others +0.058 | D=0.615(0.004) max err 0.0021 | 1sigma:PASS 2sigma:PASS 3sigma:PASS 4sigma:no
+beta=3.00 side g^2 S=5.33 | time S/2: flux 0.217 diag 0.119 others +0.094 | D=0.979(0.004) max err 0.0023 | 1sigma:no 2sigma:no 3sigma:no 4sigma:no
+beta=3.25 side g^2 S=4.92 | time S/2: flux 0.338 diag 0.221 others +0.148 | D=1.382(0.005) max err 0.0024 | 1sigma:no 2sigma:no 3sigma:no 4sigma:no

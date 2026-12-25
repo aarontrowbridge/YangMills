@@ -1,3 +1,11 @@
+/-
+NOTE (25 December 2026). The master reduction in this file proves nothing about Yang-Mills theory.
+Its conclusion, `HardenedClayYangMillsSolution G`, is trivially satisfiable (see known_defects/), and
+its input `MinimalBalabanContinuumInput G` contains the mass gap as a hypothesis (`hCluster`) on a
+space that is not tied to the lattice measure. The lemmas `wilson_literal_os_rp_of_faithful`,
+`wilsonExpectation_θConfig` and `wilson_literal_variance_pos_implies_orth` are real statements about
+the finite lattice measure and are not affected. See docs/WHAT_IS_PROVED.md.
+-/
 import ClayMillenniumTargetHardened
 import SubGoal2LiteralHaarOSRP
 

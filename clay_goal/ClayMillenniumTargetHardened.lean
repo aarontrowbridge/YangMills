@@ -1,3 +1,15 @@
+/-
+NOTE (25 December 2026): this statement is weaker than intended.
+
+`HardenedClayYangMillsSolution (.SU N hN)` has been constructed in Lean for every N >= 2 with no
+Yang-Mills input. The observables `obs`, the space `(V, B, S)` and `pair_test` are free fields, so
+constant observables and a two-dimensional space satisfy every condition. The word "hardened" below
+describes the intention.
+
+See known_defects/README.md and known_defects/V2TargetTrivial.lean. The statements below are left
+unchanged so that references to them still make sense. A proof of this target, or of an implication
+that ends in it, is not evidence about the Yang-Mills mass gap problem.
+-/
 import ClayMillenniumTarget
 
 /-!

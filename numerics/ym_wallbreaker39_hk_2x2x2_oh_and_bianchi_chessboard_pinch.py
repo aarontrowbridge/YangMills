@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """
-YM Wall-Breaker 39:
-  1. Bottom-Up OS-RP Heat-Kernel 2x2x2 P2 + O_h & 3x3x3 P3 + O_h Zero-MC Smash
+YM Wall-Breaker 39 (computed, not independently verified):
+  1. Bottom-Up OS-RP Heat-Kernel 2x2x2 P2 + O_h & 3x3x3 P3 + O_h matrix bound
      (exact outward-rounded np.nextafter Interval engine + certified S^3 Heat-Kernel
       character sum with geometric tail remainder + exact Bessel I_1..I_4 vMF enclosures
-      + 48-element O_h elementwise minimum), pushing strictly past WB 35's 0.50097!
+      + 48-element O_h elementwise minimum), compared with WB 35's 0.50097.
   2. Top-Down Bianchi-Constrained 3-Cube / Exact (3,3) Haar-Basis & Holder-Haar
-     RP Chessboard Pinch on 4D OS-RP Heat-Kernel, slashing strictly below WB 36's 2.7120!
+     RP chessboard threshold on 4D OS-RP Heat-Kernel, compared with WB 36's 2.7120.
+     This threshold says that large plaquette defects are rare. It does not imply a mass gap:
+     4D U(1) also satisfies it at large beta and is gapless there.
   3. Mandatory Gapless Litmus Test: 4D Abelian U(1) Heat-Kernel / Villain
      (exact same bottom-up + top-down audit cleanly FAILS to close across the
       Coulomb transition, beta_c^V ~ 0.640 and beta_c^W ~ 1.011!).
@@ -1758,7 +1760,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.plot(bs, curves["rho_222_unif"], color="#14b8a6", lw=2.0, label=f"2×2×2 Unif + O_h (cert {bu['cert_222_unif']['beta_certified']:.4f})")
     ax.plot(bs, curves["rho_333_unif"], color="#0284c7", lw=2.1, label=f"3×3×3 Unif + O_h (cert {bu['cert_333_unif']['beta_certified']:.4f})")
     ax.plot(bs, curves["rho_222_P2"], color="#7c3aed", lw=2.4, label=f"2×2×2 P2 + O_h (cert {b_222:.4f})")
-    ax.plot(bs, curves["rho_333_P3"], color="#dc2626", lw=2.7, label=f"3×3×3 P3 + O_h (cert {b_rec:.4f}) ★")
+    ax.plot(bs, curves["rho_333_P3"], color="#dc2626", lw=2.7, label=f"3×3×3 P3 + O_h (cert {b_rec:.4f})")
     ax.axhline(1.0, color="#111827", lw=1.25)
     ax.axvline(b_wb35, color="#f59e0b", lw=1.8, ls="--", label=f"WB 35 HK_L3 ({b_wb35:.4f})")
     ax.axvline(b_z2, color="#94a3b8", lw=1.4, ls=":", label=f"TY Z₂ ({b_z2:.4f})")
@@ -1767,7 +1769,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.set_ylim(0.20, 1.18)
     ax.set_xlabel(r"Bare coupling $\beta = 4/g^2$ (OS-RP Heat-Kernel 4D SU(2))")
     ax.set_ylabel(r"Certified spectral radius $\rho^{\mathrm{iv,hi}}$")
-    ax.set_title(f"A. Bottom-Up OS-RP HK Smashes WB 35 ({b_wb35:.4f} → {b_rec:.4f}!)")
+    ax.set_title(f"A. Computed contraction factor, heat-kernel action ({b_wb35:.4f} → {b_rec:.4f})")
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=6.9)
 
     # Panel B: Top-Down 4D HK Chessboard Curve & Exact Holder-Haar Slash
@@ -1776,19 +1778,19 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     dg = np.array(dc["delta_grid"])
     ax.plot(dg, dc["beta_24_KP20"], color="#64748b", lw=2.0, ls="--", label=f"WB 34/36 (2,4) KP=20 ({b_wb36:.4f} @ 1.311)")
     ax.plot(dg, dc["beta_33_KP20"], color="#0284c7", lw=2.2, label=f"Exact (3,3) Haar-Basis ({b_33:.4f} @ 1.311)")
-    ax.plot(dg, dc["beta_holder_L6_KP20"], color="#dc2626", lw=2.6, label=f"Exact Hölder-Haar L=6 ({b_hh:.4f} @ 1.311) ★")
+    ax.plot(dg, dc["beta_holder_L6_KP20"], color="#dc2626", lw=2.6, label=f"Exact Hölder-Haar L=6 ({b_hh:.4f} @ 1.311)")
     ax.plot(dg, dc["beta_M2_ideal_KP20"], color="#059669", lw=1.7, ls=":", label=f"Ideal 3 log M₂ ({td['chessboard_thresholds_delta_1p3112']['ideal_3logM2_KP20']:.4f})")
     ax.axvline(1.3111671361200266, color="#111827", lw=1.1, ls="--", alpha=0.65, label=r"WB 36 $\delta_{\mathrm{crit}}=1.3112$")
     ax.set_xlim(float(dg[0]), float(dg[-1]))
     ax.set_ylim(0.8, 5.5)
     ax.set_xlabel(r"Bad-plaquette chordal threshold $\delta = 1 - \cos\theta_\delta$")
     ax.set_ylabel(r"Top-down threshold $\beta_{\mathrm{chess}}^{HK}$ ($K_P = 20$)")
-    ax.set_title(f"B. Exact Hölder-Haar Slashes WB 36 ({b_wb36:.4f} → {b_hh:.4f}!)")
+    ax.set_title(f"B. Chessboard threshold ({b_wb36:.4f} → {b_hh:.4f})")
     ax.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=6.9)
 
     # Panel C: 4D SU(2) Heat-Kernel Pincer Ratio Collapse
     ax = axes[1, 0]
-    pincer_labels = ["WB 33\n(HK L3 / WB34)", "WB 35 + 36\n(0.501 / 2.712)", "WB 39 (3,3)\n(0.588 / 2.449)", "WB 39 Hölder\n(L=6, KP=20) ★", "WB 39 + Z₂\n(KP=6.829)"]
+    pincer_labels = ["WB 33\n(HK L3 / WB34)", "WB 35 + 36\n(0.501 / 2.712)", "WB 39 (3,3)\n(0.588 / 2.449)", "WB 39 Hölder\n(L=6, KP=20)", "WB 39 + Z₂\n(KP=6.829)"]
     b_bot_vals = [0.45419, 0.50097, b_rec, b_rec, b_rec]
     b_top_vals = [2.79356, b_wb36, b_33, b_hh, float(td["chessboard_thresholds_delta_1p3112"]["exact_holder_haar_L6_KP_Z2"])]
     ratios = [t / b for b, t in zip(b_bot_vals, b_top_vals)]
@@ -1811,7 +1813,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     u1_bot_1 = u1["u1_1link_dobrushin_beta_cert"]
     u1_bot_2 = u1["u1_generous_2x_block_beta_est"]
 
-    cats = ["4D SU(2) HK\n(WB 39 ★)", "4D U(1) HK\n(θ_δ = 1.887)", "4D U(1) HK\n(θ_δ = π/2)"]
+    cats = ["4D SU(2) HK\n(WB 39)", "4D U(1) HK\n(θ_δ = 1.887)", "4D U(1) HK\n(θ_δ = π/2)"]
     bots = [b_rec, u1_bot_2, u1_bot_2]
     tops = [b_hh, u1_top_su2d, u1_top_pi2]
     yc = np.arange(len(cats))
@@ -1829,11 +1831,11 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.set_xlim(0.0, 3.85)
     ax.set_ylim(-0.55, 2.75)
     ax.set_xlabel(r"Bare coupling $\beta = 4/g^2$ (unclosed gap interval)")
-    ax.set_title("D. Gapless Litmus Test: 4D U(1) Cleanly FAILS to Close!")
+    ax.set_title("D. 4D U(1) control: the two values do not meet")
     ax.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=6.9)
 
     fig.suptitle(
-        f"YM Wall-Breaker 39: OS-RP Heat-Kernel Pincer Slashed!  "
+        f"YM Wall-Breaker 39, heat-kernel action. Computed, not independently verified.  "
         f"β_cert = {b_rec:.4f} (vs WB35 {b_wb35:.4f})  |  β_chess = {b_hh:.4f} (vs WB36 {b_wb36:.4f})  |  Ratio = {b_hh/b_rec:.2f}×",
         fontsize=10.8, fontweight="bold", y=0.985,
     )
@@ -1945,7 +1947,7 @@ def main() -> None:
     runtime = float(time.time() - t_start)
 
     data = {
-        "experiment": "YM Wall-Breaker 39: OS-RP Heat-Kernel 2x2x2/3x3x3 + O_h Zero-MC Smash & Bianchi/Holder-Haar RP Chessboard Pinch",
+        "experiment": "YM Wall-Breaker 39: heat-kernel 2x2x2/3x3x3 + O_h matrix bound and Holder-Haar chessboard threshold",
         "action_convention": {
             "su2_heat_kernel": "K_beta(theta) = sum_{j in 0.5 Z>=0} (2j+1) exp(-2 j(j+1) / beta) chi_j(theta) = sum_{k>=1} k exp(-(k^2-1)/(2 beta)) sin(k theta)/sin(theta)",
             "u1_heat_kernel": "K_beta^{U(1)}(theta) = sum_{n in Z} exp(-n^2 / (2 beta)) cos(n theta)",
@@ -2011,17 +2013,18 @@ def main() -> None:
             "wb39_pincer_ratio_KP_Z2": float(b_hh_z2 / b_rec),
             "wb39_pincer_reduction_vs_wb35_36": float((2.71200179932639 / 0.50097) / (b_hh / b_rec)),
             "honest_summary": (
-                f"Both ends of the OS-RP Heat-Kernel pincer moved sharply inward with 100% rigor, "
-                f"zero MC, and zero scipy: bottom-up outward-rounded 3x3x3 P3 + O_h achieves "
+                f"Computed, not independently verified (no Monte Carlo, outward-rounded double precision). "
+                f"Bottom-up outward-rounded 3x3x3 P3 + O_h achieves "
                 f"beta_cert^HK = {b_rec:.4f} (+{b_rec - 0.50097:.4f} past WB 35's 0.50097), "
                 f"2x2x2 P2 + O_h achieves {cert_222_P2['beta_certified']:.4f} (+{cert_222_P2['beta_certified'] - 0.50097:.4f}), "
                 f"3x3x3 Unif + O_h achieves {cert_333_unif['beta_certified']:.4f}, and "
                 f"2x2x2 Unif + O_h achieves {cert_222_unif['beta_certified']:.4f}; "
-                f"top-down exact Holder-Haar RP chessboard on T_6^4 slashes WB 36's 2.7120 down to "
-                f"{b_hh:.4f} (KP=20; {b_hh_z2:.4f} at WB 35's K_P=6.829), compressing the pincer ratio "
-                f"from 5.41x down to {b_hh / b_rec:.2f}x (KP=20) / {b_hh_z2 / b_rec:.2f}x (K_P=6.829). "
+                f"top-down exact Holder-Haar RP chessboard on T_6^4 lowers WB 36's 2.7120 to "
+                f"{b_hh:.4f} (KP=20; {b_hh_z2:.4f} at WB 35's K_P=6.829), so the ratio of the two values "
+                f"goes from 5.41x to {b_hh / b_rec:.2f}x (KP=20) / {b_hh_z2 / b_rec:.2f}x (K_P=6.829). "
                 f"The exact non-Abelian 3-cube Bianchi identity holds with 0/10,000 violations (max err {bianchi_ver['max_bianchi_quaternion_err']:.2e}). "
-                f"Mandatory 4D U(1) Heat-Kernel/Villain litmus test cleanly FAILS to close across both beta_c^V~0.640 and beta_c^W~1.011."
+                f"For 4D U(1) the two values do not meet across beta_c^V~0.640 or beta_c^W~1.011. "
+                f"The chessboard value alone does not imply a mass gap."
             ),
         },
     }

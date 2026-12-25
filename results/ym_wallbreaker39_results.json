@@ -1,5 +1,5 @@
 {
-  "experiment": "YM Wall-Breaker 39: OS-RP Heat-Kernel 2x2x2/3x3x3 + O_h Zero-MC Smash & Bianchi/Holder-Haar RP Chessboard Pinch",
+  "experiment": "YM Wall-Breaker 39: heat-kernel 2x2x2/3x3x3 + O_h matrix bound and Holder-Haar chessboard threshold",
   "action_convention": {
     "su2_heat_kernel": "K_beta(theta) = sum_{j in 0.5 Z>=0} (2j+1) exp(-2 j(j+1) / beta) chi_j(theta) = sum_{k>=1} k exp(-(k^2-1)/(2 beta)) sin(k theta)/sin(theta)",
     "u1_heat_kernel": "K_beta^{U(1)}(theta) = sum_{n in Z} exp(-n^2 / (2 beta)) cos(n theta)",
@@ -409,6 +409,6 @@
     "wb39_pincer_ratio_KP20": 3.88776165142625,
     "wb39_pincer_ratio_KP_Z2": 2.5766499981253754,
     "wb39_pincer_reduction_vs_wb35_36": 1.3924468347845622,
-    "honest_summary": "Both ends of the OS-RP Heat-Kernel pincer moved sharply inward with 100% rigor, zero MC, and zero scipy: bottom-up outward-rounded 3x3x3 P3 + O_h achieves beta_cert^HK = 0.5884 (+0.0874 past WB 35's 0.50097), 2x2x2 P2 + O_h achieves 0.5874 (+0.0864), 3x3x3 Unif + O_h achieves 0.5865, and 2x2x2 Unif + O_h achieves 0.5844; top-down exact Holder-Haar RP chessboard on T_6^4 slashes WB 36's 2.7120 down to 2.2876 (KP=20; 1.5161 at WB 35's K_P=6.829), compressing the pincer ratio from 5.41x down to 3.89x (KP=20) / 2.58x (K_P=6.829). The exact non-Abelian 3-cube Bianchi identity holds with 0/10,000 violations (max err 2.71e-15). Mandatory 4D U(1) Heat-Kernel/Villain litmus test cleanly FAILS to close across both beta_c^V~0.640 and beta_c^W~1.011."
+    "honest_summary": "Computed, not independently verified (no Monte Carlo, outward-rounded double precision). Bottom-up outward-rounded 3x3x3 P3 + O_h achieves beta_cert^HK = 0.5884 (+0.0874 past WB 35's 0.50097), 2x2x2 P2 + O_h achieves 0.5874 (+0.0864), 3x3x3 Unif + O_h achieves 0.5865, and 2x2x2 Unif + O_h achieves 0.5844; top-down exact Holder-Haar RP chessboard on T_6^4 lowers WB 36's 2.7120 to 2.2876 (KP=20; 1.5161 at WB 35's K_P=6.829), so the ratio of the two values goes from 5.41x to 3.89x (KP=20) / 2.58x (K_P=6.829). The exact non-Abelian 3-cube Bianchi identity holds with 0/10,000 violations (max err 2.71e-15). For 4D U(1) the two values do not meet across beta_c^V~0.640 or beta_c^W~1.011. The chessboard value alone does not imply a mass gap."
   }
 }

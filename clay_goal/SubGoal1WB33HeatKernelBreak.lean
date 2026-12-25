@@ -1,11 +1,17 @@
+/-
+NOTE (25 December 2026). This file does not prove a mass gap or a string tension.
+
+Theorem 2 proves rational inequalities between numbers copied from
+results/ym_wallbreaker33_results.json. Theorem 1 contains true inequalities about exp, tanh and
+finite sums. No theorem here mentions a lattice gauge measure. See docs/WHAT_IS_PROVED.md.
+-/
 import Mathlib
 
 /-!
-# Sub-Goal 1: YM Wall-Breaker 33 — Zero-MC Break of the Tomboulis–Yaffe `Z₂` Wall (`0.440687`)
+# Sub-Goal 1: inequalities and arithmetic behind the script WB 33
 
-Standalone Lean 4 formalization machine-checking the exact mathematical inequalities of
-**YM Wall-Breaker 33** on OS reflection-positive Heat-Kernel 4D `SU(2)` lattice gauge theory
-(`β_cert^{FP} = 0.45419 > β_{Z₂}^{TY} = 0.440687`).
+Elementary inequalities used by the script WB 33, and rational arithmetic on the numbers it reports
+for 4D `SU(2)` with the heat-kernel action (`0.45419`, to be compared with `β_{Z₂} ≈ 0.440687`).
 
 All rational constants are verified verbatim against
 `repos/YangMills/results/ym_wallbreaker33_results.json`:
@@ -304,15 +310,14 @@ theorem su2_hk_character_ratio_and_3plane_holder_domination :
 
 /-! ## Section 2: `K_{4D}` Rigor Ladder & Heat-Kernel Break of the Tomboulis–Yaffe `Z₂` Wall -/
 
-/-- **Theorem 2 (`wb33_k4d_entropy_slash_and_hk_beats_ty_0440687`):**
-Certifies from `ym_wallbreaker33_results.json`:
+/-- **Theorem 2 (`wb33_k4d_entropy_slash_and_hk_beats_ty_0440687`).** Rational arithmetic on numbers
+copied from `ym_wallbreaker33_results.json`. It does not prove that they bound anything:
 1. The exact `K_{4D}` rigor ladder strictly descends from Klarner `50.2821` to WB 33's `Z₂`-even
    excess-degree bound `8.3138`, achieving a `> 6×` entropy slash.
 2. The strict ordering of certified Fernandez–Procacci thresholds:
    `OS (0.07882) < Z₂_ref (0.08843) < WB33_Wilson (0.14073) < WB26_DS (0.4035) < TY_Z₂ (0.440687) < WB33_HK (0.45419)`
-   together with positive margins beating both WB 26 (`+0.05069`) and the 50-year Tomboulis–Yaffe
-   `Z₂` wall (`+0.013503`).
-3. Strictly positive certified mass-gap and string-tension lower bounds at both `β = 0.4035`
+   together with positive margins over WB 26 (`+0.05069`) and `β_{Z₂}` (`+0.013503`).
+3. Positivity of the numbers that the script reports as mass-gap and string-tension bounds at `β = 0.4035`
    (`m_LB = 1.674296875 ≥ 167429 / 100000 > 0`, `σ_LB ≥ 23923 / 10000 > 0`) and `β = 0.440687`
    (`m_LB = 0.406494140625 ≥ 40649 / 100000 > 0`, `σ_LB ≥ 17523 / 10000 > 0`). -/
 theorem wb33_k4d_entropy_slash_and_hk_beats_ty_0440687 :

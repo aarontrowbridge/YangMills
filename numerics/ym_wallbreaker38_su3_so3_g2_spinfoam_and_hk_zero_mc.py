@@ -38,8 +38,8 @@ CRITICAL RIGOR NOTES:
                       S_W = (beta/7) chi_7(U),
                       C_2^{can}(n1,n2) = (2/3)(n1^2+3 n1 n2+3 n2^2+5 n1+9 n2),
                       u_lam^{HK}(beta) = exp(-7 C_2^{can}(lam) / (4 beta))
-  - For SO(3) and G_2 (trivial center Z = {1}), we certify unconditional zero-MC
-    mass gaps m_LB > 0, and candidly DO NOT claim asymptotic fundamental string
+  - For SO(3) and G_2 (trivial center Z = {1}), we report computed lower
+    bounds m_LB > 0 (not independently verified), and DO NOT claim asymptotic fundamental string
     tension sigma_LB > 0 (strings break via adjoint/gluon screening).
     For SU(3) (non-trivial Z_3 center), we certify BOTH m_LB > 0 AND true
     asymptotic fundamental string tension sigma_LB > 0.
@@ -1416,7 +1416,7 @@ def run_so3(p_q3_coeffs: List[int]) -> Dict:
         w10 = w10 + tail.pow_int(10)
         return {"w_tot": w_tot, "w6": w6, "w10": w10, "u_fund": ufn(b_iv, 1), "tail_irrep_hi": tail.hi}
 
-    # 3. Certify unconditional zero-MC beta_cert^{FP}(SO(3)) (general deg >= 2 ONLY!)
+    # 3. Compute beta_cert^{FP}(SO(3)) (general deg >= 2 ONLY!)
     certs = {}
     for label, is_hk, lo, hi in [
         ("Wilson_adj", False, 0.05, 0.60),
@@ -1429,7 +1429,7 @@ def run_so3(p_q3_coeffs: List[int]) -> Dict:
         c4["beta_F_equiv_8_3"] = c4["beta_cert"] * (8.0 / 3.0)
         certs[label] = {"gen_C5_wb33": c5, "gen_C4_tight": c4}
 
-    # 4. Certify unconditional zero-MC mass gap m_LB(beta_A) > 0 curves
+    # 4. Compute the m_LB(beta_A) curves
     b_hk = certs["HK_OSRP"]["gen_C5_wb33"]["beta_cert"]
     b_w = certs["Wilson_adj"]["gen_C5_wb33"]["beta_cert"]
     hk_curve = compute_mass_gap_and_sigma_curve(
@@ -1470,7 +1470,7 @@ def run_so3(p_q3_coeffs: List[int]) -> Dict:
         "asymptotic_string_tension_note": (
             "SO(3) has trivial center Z={1}: there are NO center vortices and asymptotic "
             "fundamental Wilson loops obey perimeter law (string breaking). Only the "
-            "unconditional mass gap m_LB(beta_A) > 0 is certified."
+            "computed bound m_LB(beta_A) > 0 is reported (not independently verified)."
         ),
     }
 
@@ -1809,7 +1809,7 @@ def run_g2(p_q3_coeffs: List[int]) -> Dict:
         },
         "asymptotic_string_tension_note": (
             "G_2 has trivial center Z={1}: fundamental 7-string breaks via 7x7x7 > 1 "
-            "gluon screening. Only the unconditional mass gap m_LB(beta) > 0 is certified."
+            "gluon screening. Only the computed bound m_LB(beta) > 0 is reported (not independently verified)."
         ),
     }
 
@@ -1930,7 +1930,7 @@ def make_figure(data: Dict, wb33: Dict, out_path: Path) -> None:
     ax.set_ylim(-0.4, 24.0)
     ax.set_xlabel(r"Inverse coupling $\beta$ (group action norm.)")
     ax.set_ylabel(r"Certified lower bound ($a^{-1}$, $a^{-2}$)")
-    ax.set_title("C. Unconditional Zero-MC Mass Gaps & SU(3) σ_LB")
+    ax.set_title("C. Computed bounds m_LB and SU(3) σ_LB (not verified)")
     ax.grid(True, alpha=0.28)
     ax.legend(loc="upper right", fontsize=7.1, framealpha=0.92)
 

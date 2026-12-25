@@ -1,3 +1,9 @@
+/-
+NOTE (25 December 2026). Section 1 (integrating out links in several steps equals doing it in one
+step) is a real statement about the finite lattice Haar integral. The reduction in Section 3 proves
+nothing about Yang-Mills theory: its conclusion is trivially satisfiable (see known_defects/), and
+its input contains the mass gap as a hypothesis (`hCluster`). See docs/WHAT_IS_PROVED.md.
+-/
 import ClayMillenniumTargetHardened
 import SubGoal2LiteralBalabanMasterReduction
 import Mathlib.MeasureTheory.Integral.Prod

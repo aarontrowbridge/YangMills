@@ -2380,7 +2380,7 @@ def main() -> None:
             "pincer_ratio_K4D_gen_over_WB39_0p5884": float(b_top_gen / WB39_BETA_CERT_333_P3),
             "pincer_ratio_K4D_Z2_heur_over_WB39_0p5884": float(b_top_z2 / WB39_BETA_CERT_333_P3),
             "honest_summary": (
-                f"With 100% ruthless honesty (zero MC, zero scipy, outward-rounded np.nextafter): "
+                f"Computed, not independently verified (no Monte Carlo, outward-rounded double precision): "
                 f"(1) True unfixed 4D [0,2]^4 + full B_4 (384) certifies beta_cert^{{HK,4D}} = {b_4d:.4f} "
                 f"(P2+B4; Unif+B4 = {cert_24_u['beta']:.4f}; Q4 [0,1]^4 = {cert_Q4_u['beta']:.4f}; ideal Delta=eps=0 ceiling = {ideal_24_p['beta']:.4f}) — "
                 f"strictly beating WB 35 (0.50097) and the unfixed 1-link ceiling (0.5187), but HONESTLY below "

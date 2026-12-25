@@ -1,0 +1,156 @@
+\pdfoutput=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,xcolor,booktabs}
+\usepackage{hyperref}
+\definecolor{primary}{RGB}{22,68,128}
+\hypersetup{colorlinks=true,linkcolor=primary,citecolor=primary,urlcolor=primary,pdftitle={Sector-resolved one-box tests for the mass gap of three-dimensional SU(2) lattice gauge theory},pdfauthor={Aaron Trowbridge}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\tr}{\operatorname{tr}}
+\title{\textbf{Sector-resolved one-box tests for the mass gap\\ of three-dimensional $\mathrm{SU}(2)$ lattice gauge theory}}
+\author{Aaron Trowbridge\\[2pt]\small Independent Researcher, Brooklyn, NY}
+\date{Draft of December 25, 2026. Not peer reviewed}
+\begin{document}
+\maketitle
+\begin{abstract}
+It is known that a reflection-positive lattice gauge theory has a mass gap in all large volumes if one combination of partition functions on one box, the doubling defect $D$, is below a small threshold. For $\mathrm{SU}(2)$ in three dimensions such criteria are due to Sussman and Alp\"oge and were developed by Francescato and by R\'emondi\`ere, following the purity argument of OpenAI and Grover. We ask how much the threshold can be relaxed if the states are first separated by symmetry. We use the partition functions with centre twists on all tori whose period lattice may be tilted. A box closed with a shift by half a side is again an ordinary box when another axis is taken as time, so sectors of flux and of momentum can be followed through the change of axes that the recursion needs. The resulting test propagates intervals by linear programming, and every interval contains the true value. On exact input for the three-dimensional $\Z_2$ gauge theory it succeeds up to $D=0.53$, where the direct criterion needs $D\le0.111$, and it fails, as it must, beyond the deconfinement transition. With simulated input for $\mathrm{SU}(2)$ on lattices four points across it succeeds at box side $5.8/g^2$ and fails at $5.3/g^2$. The computations are in floating point and the $\mathrm{SU}(2)$ input is statistical, so this is a method with numerical evidence. No mass gap is proved here, and nothing is said about the continuum limit.
+\end{abstract}
+
+\section{Introduction}
+Let $Z(a,b,c)$ be the partition function of the $\mathrm{SU}(2)$ Wilson theory on a periodic $a\times b\times c$ lattice. Reading any side as time gives a trace of a power of a positive transfer matrix, $Z(t,\Sigma)=\sum_i\lambda_i^t$. If the \emph{doubling defect}
+\begin{equation}\label{eq:D}
+D(s)=2\ln Z(s,2s,2s)-\ln Z(2s,2s,2s)
+\end{equation}
+is small, one eigenvalue dominates, and because all three axes can serve as time the smallness improves when the box is doubled. A bound on one box then gives a gap in all larger volumes.
+
+\paragraph{What is known.} This mechanism is not ours. The purity argument was found in a proof of the Haldane gap by OpenAI and extended to higher dimensions by Grover \cite{Grover}. For three-dimensional $\mathrm{SU}(2)$ gauge theory, Sussman and Alp\"oge \cite{SA} give a proof, not yet vetted, that $D(s)\le0.069$ for one $s\ge3$ implies a gap over all larger sections, uniqueness of the periodic Gibbs state and an area law. They also treat twisted partition functions, their continuum limits, and the consequences in the continuum if the inequality holds at one fixed physical size for all fine lattices. Francescato \cite{F1} verifies the version with cubes by a computer certificate for all $0\le\beta\le1.80$, and studies the defect at fixed physical size by simulation \cite{F2}. R\'emondi\`ere \cite{R} gives a criterion with cubes, a conditional continuum version and a converse, partly in Lean. In four dimensions a related test on one box is in \cite{SYL}. All of these are recent and, as far as we know, unrefereed, and several were written with language models, as was this note.
+
+\paragraph{Sectors before us.} Grover already combines the purity argument with projections on symmetry sectors and sums over twists. The purpose there is to treat ground states that are nearly degenerate, for example the four loop sectors of the two-dimensional toric code. In \cite{SA} the flux sectors are used to draw conclusions (area law, energies of flux lines) from the direct criterion, and the shifted momenta in a twisted section are described.
+
+\paragraph{What may be new.} We use sectors for another purpose, to weaken the smallness that is needed as input, and we include translations by half a side as well as flux. We found no such version in the sources above. The reason to try is simple. The defect counts all states together. Two kinds of states make it large in a box of moderate size, and both are harmless:
+\begin{itemize}[nosep]
+\item loops of electric flux around the box, whose weight falls like the exponential of an area when the box grows;
+\item copies of one light state with different momenta, whose number grows by a factor four when the section is doubled, although their squares are what enters at the next step.
+\end{itemize}
+The first are separated by the centre twists of 't~Hooft \cite{tHooft}, the second by translations. Our search was limited to about ten queries on one day and to the texts cited, which we read only in part. The field moves quickly.
+
+\section{Tori, twists and sectors}\label{sec:tori}
+Let $\Lambda\subset\Z^3$ be a lattice of full rank and $\mathbb T=\Z^3/\Lambda$. The theory lives on the links of $\mathbb T$ with weight $\exp(\beta\sum_p\frac12\tr U_p)$. A twist is an element $w\in\operatorname{Hom}(\wedge^2\Lambda,\Z_2)$. It is realised by signs on plaquettes, multiplied into $\frac12\tr U_p$, that form a closed cochain of class $w$. We write $Z_\Lambda[w]>0$ for the partition function. It depends on the pair $(\Lambda,w)$ only up to the symmetries of the cubic lattice.
+
+Fix an axis as time. Then $\Lambda$ has a basis $u=(t,x)$, $(0,\sigma_1)$, $(0,\sigma_2)$ with $t\ge1$, $x\in\Z^2$. The \emph{section} is $\Sigma=\langle\sigma_1,\sigma_2\rangle\subset\Z^2$ and $x$ is a shift, defined modulo $\Sigma$. Put $m=w(\sigma_1,\sigma_2)$ and $\kappa_j=w(u,\sigma_j)$.
+
+\begin{proposition}\label{prop:sectors}
+There are a positive trace-class operator $T=T_{\Sigma,m}$ and commuting unitaries $\tau_y$ $(y\in\Z^2)$, $C_1,C_2$, all commuting with $T$ on gauge-invariant states, with $C_j^2=1$, $\tau_{\sigma_1}=C_2^m$, $\tau_{\sigma_2}=C_1^m$, such that
+\begin{equation}\label{eq:trace}
+Z_\Lambda[w]=\Tr\bigl(T^t\,\tau_xC_1^{\kappa_1}C_2^{\kappa_2}\bigr).
+\end{equation}
+Hence for fixed $\Sigma,m$ and every character $\chi$ of the finite group generated by the $\tau_y$ and $C_j$,
+\begin{equation}\label{eq:N}
+N_\chi(t)=\frac1{|\Z^2/\Sigma|\cdot4}\sum_{x,\kappa}\overline{\chi(x,\kappa)}\,Z_{\Lambda(t,x)}[m,\kappa]
+\end{equation}
+is the trace of $T^t$ over one sector, that is, a sum $\sum_i\lambda_i^t$ with $\lambda_i\ge0$ independent of $t$.
+\end{proposition}
+\begin{proof}
+A twist $m$ changes signs of plaquettes inside a time slice, which leaves the kernel of $T$ of the form $e^{V/2}Ke^{V/2}$ with $K$ positive definite, because the Wilson weight of a plaquette has non-negative character coefficients. $C_j$ is the gauge transformation that changes sign around $\sigma_j$. A translation moves the plaquette that carries the sign and is composed with the gauge change that moves it back. Going around $\sigma_1$ once the moved sign sweeps a line, which is the transformation $C_2$. Commutators of these maps are gauge transformations with values $\pm1$ and act trivially on gauge-invariant functions. Glueing the time direction with $u=(t,x)$ and the twist $\kappa$ gives \eqref{eq:trace}. (For rectangular sections this is contained in \cite{SA}.)
+\end{proof}
+With $m=0$ the characters are pairs of an electric flux $e\in\Z_2^2$ and a momentum of $\Z^2/\Sigma$. With $m=1$ the momenta are shifted by half a unit in the directions given by the flux.
+
+\begin{proposition}[Change of axis for half shifts]\label{prop:axis}
+Let $\Lambda$ have time $t$, rectangular section with sides $(a,b)$, shift $(\tfrac a2,h\tfrac b2)$ with $h\in\{0,1\}$, and twist $(m,\kappa_1,\kappa_2)$. Read along the axis of the side $a$, the same torus has time $\tfrac a2$, rectangular section with sides $(2t,b)$, shift $(t,h\tfrac b2)$, and twist $(m,\ \kappa_1+h\kappa_2,\ \kappa_2)$.
+\end{proposition}
+\begin{proof}
+Let $v_1,v_2$ be the periods of the section. The vectors of $\Lambda$ without component along $v_1$ are spanned by $V=2u-v_1-hv_2=(2t,0,0)$ and $v_2$, and $u$ itself has component $\frac a2$. Then $w(V,v_2)=2\kappa_2-m=m$, $w(u,v_2)=\kappa_2$ and $w(u,V)=-\kappa_1-h\kappa_2$ modulo 2.
+\end{proof}
+So half shifts are not lost when the recursion changes the time axis. General momenta do not have this property: a small shift along a long side becomes a long time with a small section.
+
+\section{The test}\label{sec:test}
+\begin{lemma}\label{lem:facts}
+Let $N(t)=\sum_i\lambda_i^t$ with $\lambda_i\ge0$, and let $\lambda$ be the largest $\lambda_i$.
+\begin{enumerate}[nosep,label=(\roman*)]
+\item $N(kt)\le N(t)^k$ for integers $k\ge1$, and $N(t)\ge N(2t)^{1/2}$.
+\item $N(2t)^3\le N(t)^2N(4t)$.
+\item If $P=N(2t)/N(t)^2>\frac12$ and $r\in[0,1)$ solves $P=(1+r^2)/(1+r)^2$, then $\lambda^{2t}\ge N(2t)/(1+r^2)$.
+\item If $\lambda\le\Lambda_0$ then $N(t+s)\le\Lambda_0^{s}N(t)$.
+\item If $N(t)-\lambda^t\le e$ then $N(kt)-\lambda^{kt}\le e^k$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i), (iv), (v) are immediate and (ii) is H\"older's inequality. For (iii) scale $\lambda^t=1$ and let $R=N(t)-1$. If $R>1$, then $N(2t)\le1+R$ and $P\le1/(1+R)<\frac12$. So $R\le1$, $P\le(1+R^2)/(1+R)^2$, which decreases on $[0,1]$, hence $R\le r$ and $N(2t)\le1+R^2\le1+r^2$.
+\end{proof}
+
+\begin{lemma}[Gain from half shifts]\label{lem:gain}
+Let the section have both sides even, and let the four half shifts split the states with largest eigenvalue $\lambda$ into sectors. If in each sector the states other than $\lambda$ have total weight at most $x\lambda^t$ at time $t$, their total weight at time $2t$ is at most $4x^2\lambda^{2t}$. Without the separation the same input gives only $(4x)^2\lambda^{2t}$.
+\end{lemma}
+
+\paragraph{Input and unknowns.} Fix an integer $s$ and measure lengths in units of $s$. The unknowns are the numbers $Z_\Lambda[w]$ for all tori that have, along some axis, time $1$, $2$ or $4$ and a section containing $4\Z^2$. Up to symmetry there are $68$ lattices and $388$ pairs $(\Lambda,w)$. Known at the start are the tori with time $1$ or $2$ and section containing $2\Z^2$: $12$ lattices, $58$ pairs, all with volume at most $8$.
+
+\paragraph{One step.} Every unknown carries an interval, at first $[0,\infty)$. For each section and each $m$ the numbers $N_\chi(t)$ of \eqref{eq:N} carry intervals too. Repeat:
+\begin{enumerate}[nosep]
+\item apply Lemma~\ref{lem:facts} to $N_\chi(1),N_\chi(2),N_\chi(4)$; use for $\Lambda_0$ in (iv) the largest eigenvalue of the trivial sector with $m=0$, for $m=1$ only on rectangular sections;
+\item for each time, replace every interval by the exact range allowed by all others under the linear relations \eqref{eq:N} (linear programming).
+\end{enumerate}
+For each section the interval of the largest eigenvalue is cut into cells, the relations are applied in each cell, and the union is kept. At the end the tori of the start, scaled by two, have intervals, and the step is repeated with $2s$. Before each step all numbers are divided by the power of the largest eigenvalue that belongs to the volume.
+
+\begin{proposition}[Soundness]\label{prop:sound}
+If the initial intervals contain the true values, so do all later ones. If after some number of steps the upper bound for $2\ln Z(s',2s',2s')-\ln Z(2s',2s',2s')$ is at most $0.111$, and $s'\ge2$, the theory has a gap of order $1/s'$ over all sections $2S\times2S$ with $S\ge s'$, uniformly in $S$.
+\end{proposition}
+\begin{proof}
+Every rule is a true inequality for the exact numbers. That no eigenvalue exceeds that of the trivial sector is the Perron--Frobenius theorem for $m=0$. For $m=1$ and a rectangular section, $\Tr T_1^t$ is, along another axis, a trace of a positive operator times a unitary, and is at most the untwisted trace. The second statement is the one-box criterion. The recursion is that of \cite{SA,F1}. Our constants, from steps that lengthen the sides by one unit at a time, are $0.111$, $0.122$, $0.1268$ and $0.128$ for $s'=2,4,8,16$.
+\end{proof}
+In \cite{SA} it is shown that no argument that uses only the defect can work beyond $D=\ln2$, because two degenerate states have $D=\ln2$. Our test distinguishes such states only if a symmetry does.
+
+\section{Exact check: $\Z_2$ gauge theory}
+The $\Z_2$ gauge theory is dual to the Ising model, also on tilted tori and with twists: $Z_\Lambda[w]=c^{|\Lambda|}\sum_n(-1)^{\langle n,w\rangle}Z^{\rm Ising}_\Lambda[n]$, where $n\in\operatorname{Hom}(\Lambda,\Z_2)$ gives antiperiodic directions. We checked this and our signs by summing over all $2^{24}$ configurations on four tori with $8$ sites, three of them tilted, and all twists: the ratio of the two sides is the same constant to $14$ digits. The input for $s=2$ was computed with exact transfer matrices of the Ising model.
+
+\begin{table}[ht]\centering
+\begin{tabular}{ccccccc}\toprule
+$\beta$ & flux loop & other states & $D(2)$ & direct test & flux only & sector test\\\midrule
+0.50 & 0.029 & 0.033 & 0.18 & fails & passes & \textbf{passes}\\
+0.54 & 0.065 & 0.060 & 0.38 & fails & not run & \textbf{passes}\\
+0.56 & 0.096 & 0.080 & 0.53 & fails & fails${}^*$ & \textbf{passes}\\
+0.58 & 0.140 & 0.108 & 0.73 & fails & fails & fails\\
+0.62 & 0.285 & 0.188 & 1.25 & fails & fails & fails\\\bottomrule
+\end{tabular}
+\caption{$\Z_2$ gauge theory. Weights are relative to the lowest state at time $s$ on the section $2s\times2s$; ``flux loop'' is one of the two directions. Deconfinement is at $\beta=0.761$. At $\beta=0.81$ and $0.87$ the sector test fails as well, as it must. ``Flux only'' uses the twists but no shifts. ${}^*$Inferred: it already fails at $\beta=0.55$.}
+\end{table}
+
+\section{Simulated input: $\mathrm{SU}(2)$}
+For $s=2$ we simulated all $58$ pairs $(\Lambda,w)$ at $\beta=0.25,0.5,\dots,3.25$ and integrated the mean action from $\beta=0$. With $\beta=4/(g^2a)$ the side of the section is $2s\,a=16/\beta$ in units of $1/g^2$. All intervals were widened by one to four standard errors.
+\begin{table}[ht]\centering
+\begin{tabular}{cccccc}\toprule
+$\beta$ & side ($1/g^2$) & flux loop & other states & $D(2)$ & sector test at $1,2,3,4$ standard errors\\\midrule
+2.25 & 7.1 & 0.029 & 0.021 & 0.164(3) & input inconsistent, passes, passes, passes\\
+2.50 & 6.4 & 0.065 & 0.035 & 0.338(4) & passes at all four\\
+2.75 & 5.8 & 0.126 & 0.058 & 0.615(4) & passes, passes, passes, fails\\
+3.00 & 5.3 & 0.217 & 0.094 & 0.979(4) & fails\\
+3.25 & 4.9 & 0.338 & 0.148 & 1.382(5) & fails\\\bottomrule
+\end{tabular}
+\caption{$\mathrm{SU}(2)$, sections $4\times4$. Coarse lattice, statistical input, floating point.}
+\end{table}
+The direct test requires $D\le0.111$, which at this lattice spacing means a side of about $7.6/g^2$ or more. We draw no conclusion for the continuum.
+
+\section{Limits}
+\begin{itemize}[nosep]
+\item \textbf{No certificate.} A proof would need rigorous bounds for the $58$ partition functions and exact arithmetic. For $s=2$ the largest torus has $64$ sites. The published certificates \cite{F1} reach $\beta=1.80$ with the direct test.
+\item \textbf{The gain is probably exhausted in this form.} Adding all tori of time $4$ over the small sections changed no result. What is lost is the bound $N(2t)\le N(t)^2$ for sectors with several states.
+\item \textbf{Continuum.} The smallness at one physical size for all fine lattices is not proved by anybody, and it is where confinement enters.
+\item \textbf{Formal proofs.} In Lean 4 with Mathlib, standard axioms, for countable spectra: the direct criterion with the constants above for squares, cubes and rectangles; Lemma~\ref{lem:facts}(i)--(iii); the test with flux sectors on rectangular boxes; and the gain of Lemma~\ref{lem:gain}. That the Wilson theory satisfies the hypotheses is not formalised. The test with tilted tori is not formalised.
+\end{itemize}
+
+\paragraph{Use of language models.} The mathematics, code, Lean files and text were produced with Claude (Anthropic) and Gemini (Google), which also checked each other. No human expert has reviewed them.
+
+\begin{thebibliography}{9}\small
+\bibitem{Grover} T.~Grover, \emph{Extensions of the Haldane gap proof: higher dimensions, near degeneracy, fermions and tensor-network states}, arXiv:2611.07400.
+\bibitem{SA} E.~W.~Sussman and L.~Alp\"oge, \emph{Yang--Mills-LLM-experiment}, manuscripts on three-dimensional $\mathrm{SU}(2)$ Yang--Mills theory (sections ``A finite-lattice criterion for confinement'', ``From the box criterion to continuum confinement'' and ``Centre flux and twisted partition functions''), \url{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment} (2026). Described by its authors as largely written by language models and not vetted.
+\bibitem{F1} A.~Francescato, \emph{A volume-uniform transfer-matrix gap, a unique limit along periodic tori in common dyadic windows and an area law for three-dimensional Wilson $\mathrm{SU}(2)$ lattice gauge theory at every coupling $0\le\beta\le1.80$}, hexagon:2612.00919.
+\bibitem{F2} A.~Francescato, \emph{The doubling defect of three-dimensional $\mathrm{SU}(2)$ Wilson theory at fixed physical box size: a reduction of the gap problem and numerical evidence}, hexagon:2612.01028.
+\bibitem{R} K.~R\'emondi\`ere, \emph{A scalar finite-volume criterion for a continuum mass gap in $\mathrm{SU}(2)$ lattice gauge theory: the doubling test in dimensions four and three, its continuum assembly and its converse}, \url{https://doi.org/10.5281/zenodo.24287758} (2026).
+\bibitem{SYL} SYLforge, \emph{An information test on one Wilson torus}, \url{https://github.com/SYLforge/yang-mills-spectral-tests} (2026).
+\bibitem{tHooft} G.~'t~Hooft, \emph{A property of electric and magnetic flux in non-Abelian gauge theories}, Nucl.\ Phys.\ B \textbf{153}, 141 (1979).
+\end{thebibliography}
+\end{document}

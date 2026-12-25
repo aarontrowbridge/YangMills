@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-YM Wall-Breaker 37: 100% Zero-Monte-Carlo, Pure-NumPy + Matplotlib,
-IEEE-754 Outward-Rounded np.nextafter Interval-Certified Proof SMASHING
-the 50-Year Tomboulis-Yaffe Z_2 Wall (beta_Z2 = 0.440687) on PURE WILSON 4D SU(2)
-with FULL ||S_m|| = 5*beta INTACT and ZERO Grid Discretization Gap!
+YM Wall-Breaker 37: Dobrushin-Shlosman matrix bound for Wilson 4D SU(2), computed without
+Monte Carlo in outward-rounded double precision (np.nextafter).
 
-Four exact, 100%-rigorous pure-analysis theorems (zero approximation, zero MC,
-zero scipy, zero polynomial truncation):
+STATUS: computed, not independently verified. The bound rests on the four statements below. They
+are sketched here only: this repository contains no written proof and no Lean proof of them, and the
+random tests in Part 0 are tests, not proofs. The step from a contraction factor below 1 to a mass
+gap is not written out either. The comparison value 0.440687 is the self-dual point of Z_2 gauge
+theory. It is not a known obstacle for SU(2), and larger strong-coupling ranges have been reported.
+
+Four statements used (no Monte Carlo, no scipy, no polynomial truncation):
 
   * Theorem 1 (Exact Single-Link Marginal Elimination Minimum, D_B_bond_marg):
     For each internal plaquette pid with B-pair (u_p, v_p), stage2_star(pid, u_p, v_p)
@@ -46,7 +49,7 @@ zero scipy, zero polynomial truncation):
     closed-form I_1..I_4 moments (m2, m4, m6) bounds the tilted covariance error
     strictly below WB 26 T2 when tighter, taking min(wb26_t2, thm4_ub).
 
-  * Exact 48-Element O_h Automorphism Elementwise Minimum (from WB 28):
+  * Elementwise minimum over the 48 elements of O_h (from WB 28):
     D^{Oh}_{u, e_0} = min_{g in O_h} D^{bound}_{g(u), g(e_0)} >= D^{true}_{u, e_0}.
 
 Action convention (universal across YM Wall-Breakers 1-37, beta = 4/g^2):
@@ -1640,7 +1643,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.plot(bs, curves["wb37_222_unif"], color="#14b8a6", lw=2.0, label=f"WB37 2×2×2 Unif + O_h (cert {certs['cert_222_unif']['beta_certified']:.4f})")
     ax.plot(bs, curves["wb37_333_unif"], color="#0284c7", lw=2.1, label=f"WB37 3×3×3 Unif + O_h (cert {certs['cert_333_unif']['beta_certified']:.4f})")
     ax.plot(bs, curves["wb37_333_P3"], color="#7c3aed", lw=2.4, label=f"WB37 3×3×3 P3 + O_h (cert {certs['cert_333_P3']['beta_certified']:.4f})")
-    ax.plot(bs, curves["wb37_222_P2"], color="#dc2626", lw=2.7, label=f"WB37 2×2×2 P2 + O_h (cert {certs['cert_222_P2']['beta_certified']:.4f}) ★")
+    ax.plot(bs, curves["wb37_222_P2"], color="#dc2626", lw=2.7, label=f"WB37 2×2×2 P2 + O_h (cert {certs['cert_222_P2']['beta_certified']:.4f})")
     ax.axhline(1.0, color="#111827", lw=1.25)
     ax.axvline(beta_z2, color="#b91c1c", lw=1.9, ls="--", label=f"TY Z₂ wall ({beta_z2:.4f})")
     ax.fill_between([float(bs[0]), beta_z2], 0.80, 1.0, color="#dcfce7", alpha=0.35)
@@ -1648,7 +1651,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.set_ylim(0.84, 1.15)
     ax.set_xlabel(r"Bare coupling $\beta = 4/g^2$ (Pure Wilson 4D SU(2), full $5\beta$)")
     ax.set_ylabel(r"Certified spectral radius $\rho^{\mathrm{iv,hi}}$")
-    ax.set_title(r"A. Pure Wilson 4D SU(2) Smashes $\beta_{Z_2} = 0.4407$ Zero-MC!")
+    ax.set_title(r"A. Computed contraction factor, Wilson 4D SU(2)")
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.0)
 
     # Panel B: Theorem-by-Theorem Exact Ablation at beta_Z2 = 0.440687
@@ -1698,7 +1701,7 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.set_title("C. Exact $S^3$ Kernel Bounds: WB 26/28 vs WB 37 (*dDc·√E[cos²θ])")
     ax.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.3)
 
-    # Panel D: Complete Historic Zero-MC Pure-Wilson Progress Ledger
+    # Panel D: values reached by successive scripts
     ax = axes[1, 1]
     ledger = data["verdict"]["progress_ledger"]
     names_d = [e["method"] for e in ledger]
@@ -1719,13 +1722,13 @@ def make_figure(data: Dict[str, object], fig_path: Path) -> None:
     ax.set_yticks(ys); ax.set_yticklabels(names_d, fontsize=7.2)
     ax.set_xlim(0.0, 0.525)
     ax.set_xlabel(r"Certified / Reference $\beta = 4/g^2$")
-    ax.set_title("D. Historic Zero-MC Pure Wilson Ledger vs TY Z₂ (0.4407)")
+    ax.set_title("D. Values of β reached by successive scripts")
 
     rec = float(certs["cert_222_P2"]["beta_certified"])
     rho_z2 = float(certs["cert_222_P2_at_Z2"]["periodic_certs_Oh"]["Period_2"]["rho_ub_iv"])
     fig.suptitle(
-        f"YM Wall-Breaker 37: PURE WILSON 4D SU(2) SMASHES 0.440687 ZERO-MC!  "
-        f"β_cert = {rec:.4f} (+{rec - beta_z2:.4f} past TY Z₂, ρ_P2(0.4407) = {rho_z2:.4f} < 1, Full 5β!)",
+        f"YM Wall-Breaker 37, Wilson 4D SU(2). Computed, not independently verified.  "
+        f"Factor below 1 up to β = {rec:.4f} (Z₂ self-dual point + {rec - beta_z2:.4f}; ρ_P2(0.4407) = {rho_z2:.4f})",
         fontsize=11.1, fontweight="bold", y=0.985,
     )
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
@@ -1858,7 +1861,7 @@ def main() -> None:
         {"method": "3x3x3 Unif + O_h (WB37)", "beta": rec_3u, "kind": "wb37_unif"},
         {"method": "Tomboulis-Yaffe Z_2 Wall", "beta": float(beta_z2), "kind": "z2"},
         {"method": "3x3x3 P3 + O_h (WB37)", "beta": rec_3p, "kind": "wb37_per"},
-        {"method": "2x2x2 P2 + O_h (WB37) ★", "beta": rec_2p, "kind": "wb37_rec"},
+        {"method": "2x2x2 P2 + O_h (WB37)", "beta": rec_2p, "kind": "wb37_rec"},
     ]
 
     runtime = float(time.time() - t_start)
@@ -1878,19 +1881,19 @@ def main() -> None:
         "alpha_333_unif_at_Z2_iv_hi": float(c3_z2["alpha_unif_Oh_ub_iv"]),
         "progress_ledger": progress_ledger,
         "honest_scientific_verdict": (
-            f"HISTORIC BREAKTHROUGH — {'SMASHES' if smashed else 'APPROACHES'} 0.440687 ZERO-MC ON PURE WILSON 4D SU(2) "
-            f"WITH FULL ||S_m|| = 5*beta INTACT, ZERO MC, ZERO scipy, AND ZERO GRID DISCRETIZATION GAP! "
-            f"Outward-rounded IEEE-754 np.nextafter certifications (j_max=12, n_sub=800, n_R=160, Higham Thm 3.1): "
+            f"Computed, not independently verified. With the four bounds stated in the script, the contraction factor is "
+            f"{'below' if smashed else 'not below'} 1 at beta = 0.440687 for Wilson 4D SU(2). "
+            f"Outward-rounded double precision (j_max=12, n_sub=800, n_R=160): "
             f"2x2x2 P2 + O_h beta_cert = {rec_2p:.4f} (margin = {rec_2p - beta_z2:+.4f}, rho_P2(0.440687) = {c2_z2['periodic_certs_Oh']['Period_2']['rho_ub_iv']:.6f}); "
             f"3x3x3 P3 + O_h beta_cert = {rec_3p:.4f} (margin = {rec_3p - beta_z2:+.4f}, rho_P3(0.440687) = {c3_z2['periodic_certs_Oh']['Period_3']['rho_ub_iv']:.6f}); "
             f"3x3x3 Unif 48x + O_h beta_cert = {rec_3u:.4f} (alpha(0.440687) = {c3_z2['alpha_unif_Oh_ub_iv']:.6f}); "
             f"2x2x2 Unif 18x + O_h beta_cert = {c2_u['beta_certified']:.4f}. "
-            f"0/5,000 violations across all random S^3 vMF + adversarial tilt stress tests."
+            f"No violation in 5,000 random tests of the bounds, which is a test and not a proof."
         ),
     }
 
     results = {
-        "experiment": "YM Wall-Breaker 37: Pure Wilson 4D SU(2) Zero-MC Smash Past 0.440687 (Theorems 1-4 + Exact 48-Element O_h Min)",
+        "experiment": "YM Wall-Breaker 37: Dobrushin-Shlosman matrix bound for Wilson 4D SU(2) (bounds 1-4 and O_h minimum)",
         "action_convention": {
             "wilson_action": "S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p)",
             "beta_definition": "beta = 4 / g^2 (universal across YM Wall-Breakers 1-37)",

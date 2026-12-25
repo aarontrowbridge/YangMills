@@ -2,8 +2,8 @@
 """
 YM Wall-Breaker 15: Zero-Monte-Carlo, Zero-Truncation (eps_poly == 0),
 IEEE-754 Outward-Rounded Interval-Certified Closed 3-Cube Q_3 Character /
-Wigner-6j & Bipartite 6+6 Ring Dobrushin-Shlosman Attack on the 50-Year
-0.440687 Tomboulis-Yaffe Z_2 Wall (4D SU(2), beta = 4/g^2).
+Wigner-6j & Bipartite 6+6 Ring Dobrushin-Shlosman Bound compared with
+the Z_2 self-dual point 0.440687 (4D SU(2), beta = 4/g^2).
 
 Action convention (universal across YM Wall-Breakers 1-14, beta = 4/g^2):
     S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p),
@@ -46,15 +46,15 @@ Three zero-MC computations on temporal-gauge Z^4 (U_{x,0} == I):
         character tails for j > j_max = 12, and Collatz-Wielandt / monotone
         nonnegative fixed-point interval inversion of (I - M)^{-1} f).
       * Strictly beats WB14's 1x20 plaquette ladder (0.3366) and Gibbs L=2 (0.3336),
-        establishing a NEW ZERO-MC ANALYTIC DOBRUSHIN-SHLOSMAN RECORD!
+        the largest value reached by these scripts so far.
 
   Part 3 — Exact Higher-Cell Scaling Curve (Q_3, Q_3 x {0,1}, 2x2x2 Spatial Block):
     - Proves unconditionally via Kantorovich duality that BOTH Q_3 (<= 0.4146)
       and Q_3 x {0,1} (<= 0.4323) are stopped strictly below 0.440687 by internal
       plaquette correlations 1 + n_int * P(beta).
     - Identifies the 2x2x2 spatial block (54 links, 6.0 ext/link) as the MINIMUM
-      closed cell whose exact S_ext = 0 tree-gauge chord contraction cleanly
-      smashes the 50-year Tomboulis-Yaffe Z_2 wall (beta = 0.4922 > 0.440687)!
+      closed cell whose exact S_ext = 0 tree-gauge chord contraction stays below 1
+      past the Z_2 self-dual point (beta = 0.4922 > 0.440687). S_ext = 0 is an idealization.
 
 Pure numpy + matplotlib only (ZERO scipy), ZERO hardcoded home paths, strict JSON.
 """
@@ -1649,10 +1649,10 @@ def run_part3_higher_cell_scaling(part2: Dict[str, object]) -> Dict[str, object]
         },
         "progress_ledger": ledger,
         "honest_scientific_verdict": (
-            f"YM Wall-Breaker 15 delivers TWO decisive zero-MC results on 4D SU(2): "
-            f"(1) NEW ZERO-MC ANALYTIC DOBRUSHIN-SHLOSMAN RECORD: Method 2B (bipartite 6+6 ring "
+            f"YM Wall-Breaker 15 gives two results on 4D SU(2), computed and not independently verified: "
+            f"(1) Method 2B (bipartite 6+6 ring "
             f"Q_3 = A_6 u B_6 + 5-link domino P_5 + 5-link open-chain B_6) interval-certifies "
-            f"beta_cert^{{Q_3}} = {b_q3_cert:.4f} (all ||S_e|| <= 4, eps_poly == 0), smashing WB14's "
+            f"beta_cert^{{Q_3}} = {b_q3_cert:.4f} (all ||S_e|| <= 4, eps_poly == 0), above WB14's "
             f"1x20 ladder (0.3366, +{100*(b_q3_cert/0.3366 - 1):.1f}%), Gibbs L=2 (0.3336), "
             f"WB9 W_1 (0.2524, +{100*(b_q3_cert/0.252449 - 1):.1f}%), and Bakry-Emery (4.25x); "
             f"(2) EXACT NO-GO DIAGNOSIS OF THE 0.440687 WALL: Although Q_3 has naive chord ceiling "
@@ -1660,7 +1660,7 @@ def run_part3_higher_cell_scaling(part2: Dict[str, object]) -> Dict[str, object]
             f"duality lower bound proves UNCONDITIONALLY that internal plaquette correlations "
             f"1 + n_int * P(beta) cap ANY joint link-chord coupling on Q_3 at <= 0.414638 "
             f"(alpha >= 1.0741 at beta = 0.4407) and on Q_3 x {{0,1}} at <= 0.432327 "
-            f"(alpha >= 1.0247 at beta = 0.4407). The MINIMUM closed cell capable of smashing "
+            f"(alpha >= 1.0247 at beta = 0.4407). The smallest closed cell able to pass "
             f"0.440687 under chord-metric Dobrushin-Shlosman is the 2x2x2 spatial block "
             f"(54 links, 36 internal plaquettes, 6.0 ext/link), whose exact S_ext=0 tree-gauge "
             f"bound reaches beta = 0.4920 (+11.6% ABOVE 0.440687)!"
@@ -1797,7 +1797,7 @@ def make_figure(
                  bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.78))
 
     axC.annotate(
-        "SMASHES 0.4407!\n$2\\times 2\\times 2$ ($S=0$): 0.4920",
+        "passes 0.4407\n$2\\times 2\\times 2$ ($S=0$): 0.4920",
         xy=(6.0, 0.4922),
         xytext=(8.6, 0.575),
         arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=1.3),

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
 YM Wall-Breaker 23: 100% Zero-Monte-Carlo, Zero-Truncation (eps_poly == 0),
-IEEE-754 Outward-Rounded np.nextafter Interval-Certified Attack on the
-54-Link 2x2x2 Spatial Block (4D SU(2), beta = 4/g^2) — Pushing Rigorous
-All-S_ext Dobrushin-Shlosman Bounds Toward the 50-Year 0.440687 Tomboulis-Yaffe
-Z_2 Wall!
+IEEE-754 Outward-Rounded np.nextafter Dobrushin-Shlosman bounds on the
+54-Link 2x2x2 Spatial Block (4D SU(2), beta = 4/g^2), for all S_ext, compared with the
+Z_2 self-dual point 0.440687. Computed, not independently verified.
 
 Action convention (universal across YM Wall-Breakers 1-23, beta = 4/g^2):
     S_W(U) = -beta * sum_p (1/2) Tr(U_p) = -beta * sum_p cos(theta_p),
@@ -2595,13 +2594,13 @@ def run_part3_hierarchy_and_3x3x3(part2: Dict[str, object]) -> Dict[str, object]
         "breaks_04407_all_Sext": bool(b_222_p > beta_z2),
         "gap_closed_from_WB15_to_Z2_pct": float(gap_closed_pct),
         "honest_scientific_verdict": (
-            f"YM Wall-Breaker 23 sets a DECISIVE NEW ZERO-MC, ZERO-TRUNCATION, IEEE-754 OUTWARD-ROUNDED "
-            f"ALL-S_ext DOBRUSHIN-SHLOSMAN RECORD on 4D SU(2) via the 54-link 2x2x2 spatial block: "
+            f"YM Wall-Breaker 23 computes outward-rounded Dobrushin-Shlosman bounds "
+            f"for all S_ext (not independently verified) on 4D SU(2) via the 54-link 2x2x2 spatial block: "
             f"(1) Uniform 18x cover certifies beta_cert^(unif) = {b_222_u:.4f} (+{100*(b_222_u/0.3539 - 1):.1f}% vs WB15 Q_3 0.3539); "
             f"(2) Period-2 orbit-stratified weighted cover (m_R=4, m_F=2, m_B=1, w_PF={np.round(m2c['w_PF_certified'], 3).tolist()}) "
             f"certifies beta_cert^(P2) = {b_222_p:.4f} (+{100*(b_222_p/0.3539 - 1):.1f}% vs WB15 Q_3, "
             f"+{100*(b_222_p/0.252449 - 1):.1f}% vs WB9 W_1, {b_222_p/(1/12):.2f}x Bakry-Emery), closing "
-            f"{gap_closed_pct:.1f}% of the entire gap from WB15 (0.3539) to the 50-year Tomboulis-Yaffe Z_2 wall (0.4407)! "
+            f"{gap_closed_pct:.1f}% of the entire gap from WB15 (0.3539) to the Tomboulis-Yaffe Z_2 wall (0.4407). "
             f"(3) HONEST DIAGNOSIS: All-S_ext on 2x2x2 stops at {b_222_p:.4f} < 0.4407 (remaining gap 0.0447) "
             f"because worst-case external staples ||S_e|| <= 4 inflate lower-triangular orbit leakage (R -> F -> B) "
             f"by >10x relative to the exact S_ext = 0 2-component forest ceiling ({b_s0_u:.4f} unif, 0.4920 WB15 star, "

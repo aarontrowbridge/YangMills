@@ -1243,7 +1243,7 @@ def main() -> None:
 
     honest_verdict = {
         "summary": (
-            "PARTIAL BREAKTHROUGH + SHARP OBSTRUCTION: Landau/DeTurck gauge alignment + global "
+            "Partial result and an obstruction: Landau/DeTurck gauge alignment + global "
             "Eberle reflection extends volume-independent exponential contraction well past naive "
             "pointwise Bakry-Emery failure (through beta = 1.5 where pointwise BE = -1.96 < 0), "
             "and reveals strongly positive radial curvature kappa(r) = +1.5..+2.5 > 0 at large "

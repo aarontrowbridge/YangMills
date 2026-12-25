@@ -1,6 +1,14 @@
 cff-version: 1.2.0
-title: "4D SU(N) Yang-Mills Mass Gap: Constructive Spectral Closures, Multi-Scale EGZ-Dobrushin Handoff, and Machine-Verified Lean 4 Core"
-message: "If you use the Lean 4 formalizations, numerical probes, or results in this repository, please cite this work."
+title: "YangMills: Lean 4 files and numerical experiments on lattice Yang-Mills theory"
+message: "If you use the Lean files, scripts or results in this repository, please cite it."
+abstract: >-
+  Lean 4 files and Python scripts about four-dimensional lattice Yang-Mills theory.
+  The Yang-Mills mass gap problem is not solved here, and nothing here is peer reviewed.
+  The Lean files contain some real statements about the finite lattice Wilson measure
+  (for example reflection positivity and a single-link Dobrushin estimate at strong
+  coupling), many general lemmas, and conditional reductions whose hypotheses are open.
+  The target statements in clay_goal are known to be too weak. The numerical results are
+  computed in floating-point arithmetic and have not been independently verified.
 type: software
 authors:
   - family-names: Trowbridge
@@ -13,12 +21,10 @@ version: "1.0.0"
 repository-code: "https://github.com/aarontrowbridge/YangMills"
 license: PolyForm-Noncommercial-1.0.0
 keywords:
-  - Yang-Mills mass gap
-  - constructive quantum field theory
-  - Bakry-Emery curvature
-  - Eberle-Guillin-Zimmer reflection coupling
+  - lattice gauge theory
+  - Yang-Mills theory
+  - reflection positivity
+  - strong coupling
   - Dobrushin uniqueness
-  - Tomboulis SO(3) x Z_2 factorization
-  - Herglotz-Stieltjes dispersion relations
-  - glueball bootstrap
+  - formal verification
   - Lean 4

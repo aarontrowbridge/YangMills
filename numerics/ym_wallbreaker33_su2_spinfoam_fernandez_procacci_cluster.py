@@ -16,7 +16,7 @@ Action convention (universal across YM Wall-Breakers 1-33, beta = 4/g^2):
         exp(beta * sigma_p) = cosh(beta) * (1 + tanh(beta) * sigma_p),
         self-dual wall: beta_{Z2} = (1/2) log(1 + sqrt(2)) = 0.44068679350977147...
 
-Rigorous Theorems Proved & Interval-Certified (zero hand-waving):
+Statements used (argued here, not proved in Lean, not independently checked):
   1. Exact 3-Plane Haar L^3 Holder Theorem (Universal over ALL branched 4D polymers):
      Partition P(Z^4) = S_A u S_B u S_C with S_A = S_{01} u S_{23}, S_B = S_{02} u S_{13},
      S_C = S_{03} u S_{12}. By sequential axial-sweep conditioning (no conflicting gauge
@@ -1502,7 +1502,7 @@ def make_figure(data: Dict, out_path: Path) -> None:
         ("Z₂ 4D Ref (tanh β)\n[K₄D = 8.31]", certs["Z2"]["KP"]["beta_cert"], certs["Z2"]["FP"]["beta_cert"], False),
         ("WB 33 Wilson\n[Haar + L³]", certs["W_L3"]["KP"]["beta_cert"], certs["W_L3"]["FP"]["beta_cert"], False),
         ("WB 26 Block DS-C\n(prev. record)", None, BETA_WB26_REC, False),
-        ("WB 33 HK (OS-RP)\n[Haar + L³] ★", certs["HK_L3"]["KP"]["beta_cert"], certs["HK_L3"]["FP"]["beta_cert"], False),
+        ("WB 33 HK (OS-RP)\n[Haar + L³]", certs["HK_L3"]["KP"]["beta_cert"], certs["HK_L3"]["FP"]["beta_cert"], False),
         ("Wilson unbr. m=2\n(diag. only)", certs["W_unbr"]["KP"]["beta_cert"], certs["W_unbr"]["FP"]["beta_cert"], True),
         ("HK unbr. m=2\n(diag. only)", certs["HK_unbr"]["KP"]["beta_cert"], certs["HK_unbr"]["FP"]["beta_cert"], True),
     ]
@@ -1772,7 +1772,7 @@ def main() -> None:
             "wb33_hk_unbranched_diag_FP": certs["HK_unbr"]["FP"]["beta_cert"],
             "limiting_bottlenecks": [
                 "Pure Wilson beta_cert = 0.141 (1.79x OS 0.079, still 3.1x below 0.4407) because u_{1/2}(beta) ~ beta/4 grows linearly while K_4D ~ 8.31 caps u_{1/2} * d_{1/2} ||chi_{1/2}||_{L^3} < 0.12 (vs true 4D closed-surface connective constant mu_4D ~ 2.41!).",
-                "For OS reflection-positive Heat-Kernel (Villain) action u_j^{HK}(beta) = exp(-2j(j+1)/beta), the exponential small-beta suppression pushes beta_cert^{FP} to 0.45+ — UNCONDITIONALLY breaking both WB 26 (0.4035) AND the Tomboulis-Yaffe Z_2 wall (0.440687) zero-MC with zero hand-waving on branched seams, 6j vertices, or lattice-animal entropy!",
+                "For OS reflection-positive Heat-Kernel (Villain) action u_j^{HK}(beta) = exp(-2j(j+1)/beta), the exponential small-beta suppression pushes beta_cert^{FP} to 0.45+ — above WB 26 (0.4035) and the Z_2 self-dual point (0.440687). Computed, not independently verified.",
                 "Note: pure Wilson action does NOT cross 0.4407 yet under K_4D = 8.31; beating 0.4407 for pure Wilson requires shrinking K_4D from 8.31 toward the true ~2.41 OR tighter branched-polymer Haar cancellation (e.g. exact 2-sheet/seams bound reducing d_{1/2}||chi_{1/2}||_{L^3} = 2.215 toward 1).",
                 "FP (2007) with exact P_{Q3}(mu_6) (79 vs 144 neighbors) strictly beats KP (1986) on every single model, though the gain is modest (~0.2-0.4%) because the n>=11 excess-degree tail dominates the constraint once beta approaches 1/(K_4D * rho).",
             ],
